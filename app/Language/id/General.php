@@ -1,0 +1,27 @@
+<?php
+
+return [
+    'home' => 'Beranda',
+    'dashboard' => 'Dashboard',
+    'save' => 'Simpan',
+    'update' => 'Perbarui',
+    'delete' => 'Hapus',
+    'edit' => 'Ubah',
+    'create' => 'Tambah',
+    'cancel' => 'Batal',
+    'back' => 'Kembali',
+    'search' => 'Cari',
+    'filter' => 'Filter',
+    'action' => 'Aksi',
+    'status' => 'Status',
+    'active' => 'Aktif',
+    'inactive' => 'Nonaktif',
+    'pending' => 'Pending',
+    'success' => 'Berhasil',
+    'error' => 'Gagal',
+    'warning' => 'Peringatan',
+    'info' => 'Informasi',
+    'confirmDelete' => 'Yakin ingin menghapus data ini?',
+    'noData' => 'Tidak ada data',
+    'loading' => 'Memuat...',
+];

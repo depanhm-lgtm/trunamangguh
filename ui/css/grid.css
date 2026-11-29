@@ -1,0 +1,105 @@
+/* Global Layout Grid */
+.layout-container {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  grid-template-rows: var(--header-height) 1fr auto;
+  min-height: 100vh;
+  transition: grid-template-columns var(--transition-base);
+  position: relative;
+}
+
+/* Header/Topbar */
+.header {
+  grid-column: 2 / 3;
+  grid-row: 1 / 2;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--bg-surface);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+}
+
+/* Main Content Area */
+.main {
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
+  padding: 1.5rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-width: 1600px;
+  margin: 0 auto;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+/* Footer */
+.footer {
+  grid-column: 2 / 3;
+  grid-row: 3 / 4;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-tertiary);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* Responsive Grid Adjustments */
+
+/* Tablet (Collapsed Sidebar) */
+.layout-tablet .layout-container {
+  grid-template-columns: var(--sidebar-collapsed) 1fr;
+}
+
+/* Mobile (Off-canvas Sidebar) */
+.layout-mobile .layout-container {
+  grid-template-columns: 1fr; /* Sidebar is absolute/fixed */
+}
+
+.layout-mobile .header,
+.layout-mobile .main,
+.layout-mobile .footer {
+  grid-column: 1 / -1;
+}
+
+/* Grid System for Components */
+.grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* Auto-fit for Cards */
+.grid-auto-fit {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+/* Breakpoints */
+@media (max-width: 768px) {
+  .grid-cols-2, .grid-cols-3, .grid-cols-4 {
+    grid-template-columns: 1fr;
+  }
+  
+  .header {
+    padding: 0 1rem;
+  }
+  
+  .main {
+    padding: 1rem;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .grid-cols-3, .grid-cols-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

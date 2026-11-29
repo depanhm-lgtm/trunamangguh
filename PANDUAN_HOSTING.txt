@@ -1,0 +1,40 @@
+PANDUAN HOSTING INFINITYFREE (ABSEN TRUNA)
+=============================================
+
+1. Persiapan File (SUDAH SELESAI)
+   - Struktur folder sudah saya sesuaikan untuk hosting InfinityFree (file index.php dan assets sudah di root).
+   - File konfigurasi `.env` sudah saya update dengan detail database Anda (kecuali password).
+
+2. Upload File
+   - Buka File Manager InfinityFree atau gunakan FTP (FileZilla).
+   - Buka folder `htdocs` di server.
+   - Hapus semua file bawaan InfinityFree di dalam `htdocs` (seperti `index2.html` atau `override`).
+   - Upload **SEMUA** file dan folder dari komputer Anda (`c:\xampp\htdocs\absen\orgsys-mysql\*`) ke dalam folder `htdocs` di server.
+     - Pastikan file `.env` juga ikut ter-upload!
+
+3. Database
+   - Buka Control Panel InfinityFree -> phpMyAdmin.
+   - Pilih database `if0_41371433_orgsys`.
+   - Klik menu "Import".
+   - Pilih file `orgsys (3).sql` dari komputer Anda (file database asli).
+   - Klik "Go" / "Kirim".
+
+4. Konfigurasi Akhir (PENTING)
+   - Di File Manager InfinityFree, cari file `.env` yang sudah di-upload.
+   - Klik kanan -> Edit.
+   - Cari baris: `database.default.password = MASUKKAN_PASSWORD_VPANEL_DISINI`
+   - Ganti `MASUKKAN_PASSWORD_VPANEL_DISINI` dengan password vPanel Anda yang sebenarnya.
+   - Cari baris: `app.baseURL = 'http://absensiwebtrunamangguh.42web.io/'`
+   - (Sudah saya isi otomatis, cek saja apakah sudah benar).
+   - Simpan perubahan.
+
+5. Selesai
+   - Buka website Anda di browser. Seharusnya aplikasi sudah berjalan normal.
+
+----------------------------------------------------------------
+DETAIL DATABASE (Referensi):
+Host: sql310.infinityfree.com
+Database: if0_41371433_orgsys
+User: if0_41371433
+Password: (Password vPanel Anda)
+----------------------------------------------------------------

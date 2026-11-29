@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/10.5/phpunit.xsd"
+         bootstrap="tests/bootstrap.php"
+         colors="true"
+         stopOnFailure="false"
+         cacheDirectory=".phpunit.cache"
+         testSuite="trynammgh">
+    <testsuites>
+        <testsuite name="Unit">
+            <directory suffix="Test.php">tests/Unit</directory>
+        </testsuite>
+        <testsuite name="Integration">
+            <directory suffix="Test.php">tests/Integration</directory>
+        </testsuite>
+    </testsuites>
+
+    <coverage>
+        <report>
+            <html outputDirectory="tests/coverage-html"/>
+            <text outputFile="php://stdout"/>
+        </report>
+    </coverage>
+
+    <source>
+        <include>
+            <directory suffix=".php">app</directory>
+        </include>
+        <exclude>
+            <directory>app/Views</directory>
+            <directory>app/Config</directory>
+            <directory>app/Database/Migrations</directory>
+            <directory>app/Database/Seeds</directory>
+            <directory>app/Filters</directory>
+            <directory>app/Language</directory>
+        </exclude>
+    </source>
+
+    <php>
+        <env name="CI_ENVIRONMENT" value="testing"/>
+        <env name="DB_DATABASE" value="trynammgh_test"/>
+        <env name="DB_DSN" value=""/>
+        <env name="DB_DRIVER" value="MySQLi"/>
+        <env name="DB_HOST" value="localhost"/>
+        <env name="DB_USERNAME" value="root"/>
+        <env name="DB_PASSWORD" value=""/>
+        <env name="DB_PORT" value="3306"/>
+    </php>
+</phpunit>

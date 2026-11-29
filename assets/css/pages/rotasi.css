@@ -1,0 +1,98 @@
+/* ============================================================
+   Rotasi (Rotation) Page Styles
+   ============================================================ */
+
+/* Schedule Card */
+.schedule-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  overflow: hidden;
+}
+
+.schedule-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-gray-50);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.schedule-date {
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--text-primary);
+}
+
+.schedule-badge {
+  font-size: var(--text-xs);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-full);
+  font-weight: var(--font-medium);
+}
+
+.schedule-badge.aktif { background: var(--color-secondary-soft); color: var(--color-secondary-dark); }
+.schedule-badge.selesai { background: var(--color-gray-100); color: var(--color-gray-500); }
+
+/* Member Assignment List */
+.assignment-list {
+  padding: var(--space-3) 0;
+}
+
+.assignment-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  border-bottom: 1px solid var(--border-light);
+  transition: background var(--transition-fast);
+}
+
+.assignment-item:last-child {
+  border-bottom: none;
+}
+
+.assignment-item:hover {
+  background: var(--bg-table-hover);
+}
+
+.assignment-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--font-bold);
+  font-size: var(--text-sm);
+  flex-shrink: 0;
+}
+
+.assignment-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.assignment-name {
+  font-weight: var(--font-medium);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+}
+
+.assignment-meta {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.assignment-status {
+  flex-shrink: 0;
+}
+
+/* Rotation Type Colors */
+.rotasi-mekemit { border-left: 4px solid #2563eb; }
+.rotasi-nunas { border-left: 4px solid #059669; }
+.rotasi-malang { border-left: 4px solid #d97706; }
+.rotasi-pesuan { border-left: 4px solid #dc2626; }

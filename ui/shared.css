@@ -1,0 +1,96 @@
+/* Shared Utilities & Overrides */
+
+/* Loading Bar (NProgress Style) */
+#nprogress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: var(--primary);
+  z-index: 9999;
+  width: 0%;
+  transition: width 0.2s ease;
+  box-shadow: 0 0 10px var(--primary);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 99px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-tertiary);
+}
+
+/* Helper Classes */
+.cursor-pointer { cursor: pointer; }
+.hover-lift { transition: transform 0.2s; }
+.hover-lift:hover { transform: translateY(-2px); }
+
+/* Glassmorphism Helper */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.dark-mode .glass {
+  background: rgba(15, 23, 42, 0.7);
+}
+
+/* Standarisasi Tabel Modern & Profesional */
+.table-modern {
+    border-collapse: separate !important;
+    border-spacing: 0 8px !important;
+    width: 100%;
+}
+.table-modern thead th {
+    border: none !important;
+    background: transparent !important;
+    color: #64748b !important;
+    font-size: 0.85rem !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 0.75rem 1.5rem !important;
+    font-weight: 700 !important;
+}
+.table-modern tbody tr {
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    border-radius: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.table-modern tbody tr:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+.table-modern td {
+    border: none !important;
+    padding: 1.2rem 1.5rem !important;
+    vertical-align: middle;
+    color: #1e293b;
+    font-weight: 500;
+}
+.table-modern td:first-child { 
+    border-top-left-radius: 12px; 
+    border-bottom-left-radius: 12px; 
+}
+.table-modern td:last-child { 
+    border-top-right-radius: 12px; 
+    border-bottom-right-radius: 12px; 
+}
+
+/* Responsif tabel untuk mobile */
+.table-responsive-custom {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 10px;
+}

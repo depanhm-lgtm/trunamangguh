@@ -1,0 +1,99 @@
+/* ============================================================
+   Kehadiran (Attendance) Page Styles
+   ============================================================ */
+
+/* Attendance Matrix */
+.attendance-matrix {
+  overflow-x: auto;
+}
+
+.attendance-matrix table {
+  font-size: var(--text-xs);
+}
+
+.attendance-matrix th,
+.attendance-matrix td {
+  white-space: nowrap;
+  text-align: center;
+  padding: var(--space-2);
+}
+
+.attendance-cell {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  font-weight: var(--font-medium);
+}
+
+.attendance-cell.hadir {
+  background: var(--color-secondary-soft);
+  color: var(--color-secondary);
+}
+
+.attendance-cell.tidak-hadir {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.attendance-cell.belum-input {
+  background: var(--color-gray-100);
+  color: var(--color-gray-400);
+}
+
+/* Member Name Sticky Column */
+.attendance-matrix .sticky-name {
+  position: sticky;
+  left: 0;
+  background: var(--bg-card);
+  z-index: 2;
+  min-width: 180px;
+  text-align: left;
+  font-weight: var(--font-medium);
+}
+
+/* Activity Date Header */
+.activity-date {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.activity-date .day {
+  font-weight: var(--font-bold);
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+}
+
+/* Fine Summary */
+.fine-summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--color-accent-soft);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-4);
+}
+
+.fine-summary-icon {
+  font-size: var(--text-2xl);
+  color: var(--color-accent-dark);
+}
+
+.fine-summary-content {
+  flex: 1;
+}
+
+.fine-summary-value {
+  font-size: var(--text-xl);
+  font-weight: var(--font-bold);
+  color: var(--color-accent-dark);
+  font-family: var(--font-mono);
+}
+
+.fine-summary-label {
+  font-size: var(--text-sm);
+  color: var(--color-accent-dark);
+}

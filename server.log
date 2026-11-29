@@ -1,0 +1,261 @@
+
+CodeIgniter v4.7.0 Command Line Tool - Server Time: 2026-06-01 11:51:22 UTC+07:00
+
+CodeIgniter development server started on http://localhost:8080
+Press Control-C to stop.
+[Mon Jun  1 12:51:23 2026] PHP 8.2.12 Development Server (http://localhost:8080) started
+[Mon Jun  1 12:51:27 2026] [::1]:54994 Accepted
+[Mon Jun  1 12:51:27 2026] [::1]:54994 Closing
+[Mon Jun  1 12:51:27 2026] [::1]:54567 Accepted
+[Mon Jun  1 12:51:27 2026] [::1]:54567 [200]: GET /index.php?debugbar
+[Mon Jun  1 12:51:27 2026] [::1]:54567 Closing
+[Mon Jun  1 12:51:27 2026] [::1]:50306 Accepted
+[Mon Jun  1 12:51:27 2026] [::1]:51338 Accepted
+[Mon Jun  1 12:51:27 2026] [::1]:50306 Closing
+[Mon Jun  1 12:51:27 2026] [::1]:60087 Accepted
+[Mon Jun  1 12:51:27 2026] [::1]:51338 Closing
+[Mon Jun  1 12:51:27 2026] [::1]:60943 Accepted
+[Mon Jun  1 12:51:27 2026] [::1]:60087 Closing
+[Mon Jun  1 12:51:27 2026] [::1]:55235 Accepted
+[Mon Jun  1 12:51:27 2026] [::1]:60943 Closing
+[Mon Jun  1 12:51:27 2026] [::1]:49697 Accepted
+[Mon Jun  1 12:51:28 2026] [::1]:55235 Closing
+[Mon Jun  1 12:51:28 2026] [::1]:58687 Accepted
+[Mon Jun  1 12:51:28 2026] [::1]:49697 Closing
+[Mon Jun  1 12:51:28 2026] [::1]:59884 Accepted
+[Mon Jun  1 12:51:28 2026] [::1]:58687 Closing
+[Mon Jun  1 12:51:28 2026] [::1]:56930 Accepted
+[Mon Jun  1 12:51:28 2026] [::1]:59884 Closing
+[Mon Jun  1 12:51:28 2026] [::1]:50326 Accepted
+[Mon Jun  1 12:51:28 2026] [::1]:56930 Closing
+[Mon Jun  1 12:51:28 2026] [::1]:53160 Accepted
+[Mon Jun  1 12:51:28 2026] [::1]:50326 [200]: GET /ui/css/variables.css
+[Mon Jun  1 12:51:28 2026] [::1]:51855 Accepted
+[Mon Jun  1 12:51:28 2026] [::1]:53160 [200]: GET /ui/css/typography.css
+[Mon Jun  1 12:51:28 2026] [::1]:64130 Accepted
+[Mon Jun  1 12:51:28 2026] [::1]:51855 [200]: GET /ui/css/grid.css
+[Mon Jun  1 12:51:28 2026] [::1]:53900 Accepted
+[Mon Jun  1 12:51:28 2026] [::1]:64130 [200]: GET /ui/css/sidebar.css
+[Mon Jun  1 12:51:28 2026] [::1]:50326 Closing
+[Mon Jun  1 12:51:28 2026] [::1]:64337 Accepted
+[Mon Jun  1 12:51:28 2026] [::1]:53900 [200]: GET /ui/css/components.css
+[Mon Jun  1 12:51:28 2026] [::1]:53160 Closing
+[Mon Jun  1 12:51:28 2026] [::1]:64337 [200]: GET /ui/shared.css
+[Mon Jun  1 12:51:28 2026] [::1]:51855 Closing
+[Mon Jun  1 12:51:28 2026] [::1]:64130 Closing
+[Mon Jun  1 12:51:28 2026] [::1]:53900 Closing
+[Mon Jun  1 12:51:28 2026] [::1]:64337 Closing
+[Mon Jun  1 12:51:28 2026] [::1]:59024 Accepted
+[Mon Jun  1 12:51:28 2026] [::1]:59024 [200]: GET /index.php?debugbar_time=1780289487.380019
+[Mon Jun  1 12:51:28 2026] [::1]:59024 Closing
+[Mon Jun  1 12:51:28 2026] [::1]:61947 Accepted
+[Mon Jun  1 12:51:28 2026] [::1]:61947 [200]: GET /favicon.ico
+[Mon Jun  1 12:51:28 2026] [::1]:61947 Closing
+[Mon Jun  1 12:51:53 2026] [::1]:56051 Accepted
+[Mon Jun  1 12:51:53 2026] [::1]:56051 Closing
+[Mon Jun  1 12:51:53 2026] [::1]:53008 Accepted
+[Mon Jun  1 12:51:53 2026] [::1]:53008 [200]: GET /index.php?debugbar
+[Mon Jun  1 12:51:53 2026] [::1]:53008 Closing
+[Mon Jun  1 12:51:53 2026] [::1]:55283 Accepted
+[Mon Jun  1 12:51:53 2026] [::1]:59343 Accepted
+[Mon Jun  1 12:51:53 2026] [::1]:55283 Closing
+[Mon Jun  1 12:51:53 2026] [::1]:59385 Accepted
+[Mon Jun  1 12:51:53 2026] [::1]:59343 Closing
+[Mon Jun  1 12:51:53 2026] [::1]:59496 Accepted
+[Mon Jun  1 12:51:53 2026] [::1]:59385 Closing
+[Mon Jun  1 12:51:53 2026] [::1]:63614 Accepted
+[Mon Jun  1 12:51:53 2026] [::1]:59496 Closing
+[Mon Jun  1 12:51:53 2026] [::1]:55840 Accepted
+[Mon Jun  1 12:51:53 2026] [::1]:63614 Closing
+[Mon Jun  1 12:51:53 2026] [::1]:56196 Accepted
+[Mon Jun  1 12:51:54 2026] [::1]:55840 Closing
+[Mon Jun  1 12:51:54 2026] [::1]:59743 Accepted
+[Mon Jun  1 12:51:54 2026] [::1]:56196 Closing
+[Mon Jun  1 12:51:54 2026] [::1]:58832 Accepted
+[Mon Jun  1 12:51:54 2026] [::1]:59743 Closing
+[Mon Jun  1 12:51:54 2026] [::1]:59256 Accepted
+[Mon Jun  1 12:51:54 2026] [::1]:58832 Closing
+[Mon Jun  1 12:51:54 2026] [::1]:56090 Accepted
+[Mon Jun  1 12:51:54 2026] [::1]:59256 [200]: GET /ui/css/variables.css
+[Mon Jun  1 12:51:54 2026] [::1]:65290 Accepted
+[Mon Jun  1 12:51:54 2026] [::1]:56090 [200]: GET /ui/css/typography.css
+[Mon Jun  1 12:51:54 2026] [::1]:60282 Accepted
+[Mon Jun  1 12:51:54 2026] [::1]:65290 [200]: GET /ui/css/grid.css
+[Mon Jun  1 12:51:54 2026] [::1]:60729 Accepted
+[Mon Jun  1 12:51:54 2026] [::1]:60282 [200]: GET /ui/css/sidebar.css
+[Mon Jun  1 12:51:54 2026] [::1]:59256 Closing
+[Mon Jun  1 12:51:54 2026] [::1]:51250 Accepted
+[Mon Jun  1 12:51:54 2026] [::1]:60729 [200]: GET /ui/css/components.css
+[Mon Jun  1 12:51:54 2026] [::1]:56090 Closing
+[Mon Jun  1 12:51:54 2026] [::1]:51250 [200]: GET /ui/shared.css
+[Mon Jun  1 12:51:54 2026] [::1]:65290 Closing
+[Mon Jun  1 12:51:54 2026] [::1]:60282 Closing
+[Mon Jun  1 12:51:54 2026] [::1]:60729 Closing
+[Mon Jun  1 12:51:54 2026] [::1]:51250 Closing
+[Mon Jun  1 12:51:54 2026] [::1]:51610 Accepted
+[Mon Jun  1 12:51:54 2026] [::1]:51610 [200]: GET /index.php?debugbar_time=1780289513.280001
+[Mon Jun  1 12:51:54 2026] [::1]:51610 Closing
+[Mon Jun  1 12:51:54 2026] [::1]:56225 Accepted
+[Mon Jun  1 12:51:54 2026] [::1]:56225 [200]: GET /favicon.ico
+[Mon Jun  1 12:51:54 2026] [::1]:56225 Closing
+[Mon Jun  1 12:52:20 2026] [::1]:52435 Accepted
+[Mon Jun  1 12:52:20 2026] [::1]:52435 Closing
+[Mon Jun  1 12:52:20 2026] [::1]:53314 Accepted
+[Mon Jun  1 12:52:20 2026] [::1]:53314 [200]: GET /index.php?debugbar
+[Mon Jun  1 12:52:20 2026] [::1]:53314 Closing
+[Mon Jun  1 12:52:20 2026] [::1]:64539 Accepted
+[Mon Jun  1 12:52:20 2026] [::1]:51061 Accepted
+[Mon Jun  1 12:52:20 2026] [::1]:64539 [200]: GET /ui/css/landing.css
+[Mon Jun  1 12:52:20 2026] [::1]:51061 [200]: GET /ui/css/animations.css
+[Mon Jun  1 12:52:20 2026] [::1]:64539 Closing
+[Mon Jun  1 12:52:20 2026] [::1]:51061 Closing
+[Mon Jun  1 12:52:20 2026] [::1]:55053 Accepted
+[Mon Jun  1 12:52:20 2026] [::1]:55053 [200]: GET /index.php?debugbar_time=1780289540.289986
+[Mon Jun  1 12:52:20 2026] [::1]:55053 Closing
+[Mon Jun  1 12:52:23 2026] [::1]:57723 Accepted
+[Mon Jun  1 12:52:23 2026] [::1]:57723 Closing
+[Mon Jun  1 12:52:23 2026] [::1]:55565 Accepted
+[Mon Jun  1 12:52:23 2026] [::1]:55565 Closing
+[Mon Jun  1 12:52:23 2026] [::1]:61219 Accepted
+[Mon Jun  1 12:52:23 2026] [::1]:61219 [200]: GET /index.php?debugbar
+[Mon Jun  1 12:52:23 2026] [::1]:61219 Closing
+[Mon Jun  1 12:52:23 2026] [::1]:56606 Accepted
+[Mon Jun  1 12:52:23 2026] [::1]:59317 Accepted
+[Mon Jun  1 12:52:23 2026] [::1]:56606 Closing
+[Mon Jun  1 12:52:23 2026] [::1]:62268 Accepted
+[Mon Jun  1 12:52:23 2026] [::1]:59317 Closing
+[Mon Jun  1 12:52:23 2026] [::1]:49487 Accepted
+[Mon Jun  1 12:52:24 2026] [::1]:62268 Closing
+[Mon Jun  1 12:52:24 2026] [::1]:62651 Accepted
+[Mon Jun  1 12:52:24 2026] [::1]:49487 Closing
+[Mon Jun  1 12:52:24 2026] [::1]:63176 Accepted
+[Mon Jun  1 12:52:24 2026] [::1]:62651 Closing
+[Mon Jun  1 12:52:24 2026] [::1]:54048 Accepted
+[Mon Jun  1 12:52:24 2026] [::1]:63176 Closing
+[Mon Jun  1 12:52:24 2026] [::1]:50480 Accepted
+[Mon Jun  1 12:52:24 2026] [::1]:54048 Closing
+[Mon Jun  1 12:52:24 2026] [::1]:53889 Accepted
+[Mon Jun  1 12:52:24 2026] [::1]:50480 Closing
+[Mon Jun  1 12:52:24 2026] [::1]:65239 Accepted
+[Mon Jun  1 12:52:24 2026] [::1]:53889 Closing
+[Mon Jun  1 12:52:24 2026] [::1]:58599 Accepted
+[Mon Jun  1 12:52:24 2026] [::1]:65239 [200]: GET /ui/css/variables.css
+[Mon Jun  1 12:52:24 2026] [::1]:54522 Accepted
+[Mon Jun  1 12:52:24 2026] [::1]:58599 [200]: GET /ui/css/typography.css
+[Mon Jun  1 12:52:24 2026] [::1]:53800 Accepted
+[Mon Jun  1 12:52:24 2026] [::1]:54522 [200]: GET /ui/css/grid.css
+[Mon Jun  1 12:52:24 2026] [::1]:56309 Accepted
+[Mon Jun  1 12:52:24 2026] [::1]:53800 [200]: GET /ui/css/sidebar.css
+[Mon Jun  1 12:52:24 2026] [::1]:65239 Closing
+[Mon Jun  1 12:52:24 2026] [::1]:52472 Accepted
+[Mon Jun  1 12:52:24 2026] [::1]:56309 [200]: GET /ui/css/components.css
+[Mon Jun  1 12:52:24 2026] [::1]:58599 Closing
+[Mon Jun  1 12:52:24 2026] [::1]:52472 [200]: GET /ui/shared.css
+[Mon Jun  1 12:52:24 2026] [::1]:54522 Closing
+[Mon Jun  1 12:52:24 2026] [::1]:53800 Closing
+[Mon Jun  1 12:52:24 2026] [::1]:56309 Closing
+[Mon Jun  1 12:52:24 2026] [::1]:52472 Closing
+[Mon Jun  1 12:52:24 2026] [::1]:54341 Accepted
+[Mon Jun  1 12:52:24 2026] [::1]:62131 Accepted
+[Mon Jun  1 12:52:24 2026] [::1]:54341 [200]: GET /index.php?debugbar_time=1780289543.596467
+[Mon Jun  1 12:52:24 2026] [::1]:54341 Closing
+[Mon Jun  1 12:52:24 2026] [::1]:63188 Accepted
+[Mon Jun  1 12:52:25 2026] [::1]:62131 Closing
+[Mon Jun  1 12:52:25 2026] [::1]:49428 Accepted
+[Mon Jun  1 12:52:25 2026] [::1]:63188 Closing
+[Mon Jun  1 12:52:25 2026] [::1]:55751 Accepted
+[Mon Jun  1 12:52:25 2026] [::1]:49428 Closing
+[Mon Jun  1 12:52:25 2026] [::1]:55751 Closing
+[Mon Jun  1 12:53:57 2026] [::1]:59644 Accepted
+[Mon Jun  1 12:53:57 2026] [::1]:59644 Closing
+[Mon Jun  1 12:53:57 2026] [::1]:57787 Accepted
+[Mon Jun  1 12:53:58 2026] [::1]:57787 [200]: GET /index.php?debugbar
+[Mon Jun  1 12:53:58 2026] [::1]:57787 Closing
+[Mon Jun  1 12:53:58 2026] [::1]:65430 Accepted
+[Mon Jun  1 12:53:58 2026] [::1]:60676 Accepted
+[Mon Jun  1 12:53:58 2026] [::1]:65430 Closing
+[Mon Jun  1 12:53:58 2026] [::1]:53954 Accepted
+[Mon Jun  1 12:53:58 2026] [::1]:60676 Closing
+[Mon Jun  1 12:53:58 2026] [::1]:56505 Accepted
+[Mon Jun  1 12:53:58 2026] [::1]:53954 Closing
+[Mon Jun  1 12:53:58 2026] [::1]:62913 Accepted
+[Mon Jun  1 12:53:58 2026] [::1]:56505 Closing
+[Mon Jun  1 12:53:58 2026] [::1]:50541 Accepted
+[Mon Jun  1 12:53:58 2026] [::1]:62913 Closing
+[Mon Jun  1 12:53:58 2026] [::1]:54377 Accepted
+[Mon Jun  1 12:53:58 2026] [::1]:50541 Closing
+[Mon Jun  1 12:53:58 2026] [::1]:58605 Accepted
+[Mon Jun  1 12:53:58 2026] [::1]:54377 Closing
+[Mon Jun  1 12:53:58 2026] [::1]:51657 Accepted
+[Mon Jun  1 12:53:58 2026] [::1]:58605 Closing
+[Mon Jun  1 12:53:58 2026] [::1]:51790 Accepted
+[Mon Jun  1 12:53:58 2026] [::1]:51657 Closing
+[Mon Jun  1 12:53:58 2026] [::1]:64404 Accepted
+[Mon Jun  1 12:53:58 2026] [::1]:51790 [200]: GET /ui/css/variables.css
+[Mon Jun  1 12:53:58 2026] [::1]:55925 Accepted
+[Mon Jun  1 12:53:58 2026] [::1]:64404 [200]: GET /ui/css/typography.css
+[Mon Jun  1 12:53:58 2026] [::1]:49513 Accepted
+[Mon Jun  1 12:53:58 2026] [::1]:55925 [200]: GET /ui/css/grid.css
+[Mon Jun  1 12:53:58 2026] [::1]:50081 Accepted
+[Mon Jun  1 12:53:58 2026] [::1]:49513 [200]: GET /ui/css/sidebar.css
+[Mon Jun  1 12:53:58 2026] [::1]:51790 Closing
+[Mon Jun  1 12:53:58 2026] [::1]:50921 Accepted
+[Mon Jun  1 12:53:58 2026] [::1]:50081 [200]: GET /ui/css/components.css
+[Mon Jun  1 12:53:58 2026] [::1]:64404 Closing
+[Mon Jun  1 12:53:58 2026] [::1]:50921 [200]: GET /ui/shared.css
+[Mon Jun  1 12:53:58 2026] [::1]:55925 Closing
+[Mon Jun  1 12:53:58 2026] [::1]:49513 Closing
+[Mon Jun  1 12:53:58 2026] [::1]:50081 Closing
+[Mon Jun  1 12:53:58 2026] [::1]:50921 Closing
+[Mon Jun  1 12:53:58 2026] [::1]:49848 Accepted
+[Mon Jun  1 12:53:58 2026] [::1]:52122 Accepted
+[Mon Jun  1 12:53:59 2026] [::1]:49848 [200]: GET /index.php?debugbar_time=1780289637.910889
+[Mon Jun  1 12:53:59 2026] [::1]:49848 Closing
+[Mon Jun  1 12:53:59 2026] [::1]:59130 Accepted
+[Mon Jun  1 12:53:59 2026] [::1]:52122 Closing
+[Mon Jun  1 12:53:59 2026] [::1]:62184 Accepted
+[Mon Jun  1 12:53:59 2026] [::1]:59130 Closing
+[Mon Jun  1 12:53:59 2026] [::1]:60569 Accepted
+[Mon Jun  1 12:53:59 2026] [::1]:62184 Closing
+[Mon Jun  1 12:53:59 2026] [::1]:58000 Accepted
+[Mon Jun  1 12:53:59 2026] [::1]:60569 Closing
+[Mon Jun  1 12:53:59 2026] [::1]:58000 [200]: GET /favicon.ico
+[Mon Jun  1 12:53:59 2026] [::1]:58000 Closing
+[Mon Jun  1 12:54:09 2026] [::1]:55568 Accepted
+[Mon Jun  1 12:54:09 2026] [::1]:55568 Closing
+[Mon Jun  1 12:54:09 2026] [::1]:49193 Accepted
+[Mon Jun  1 12:54:09 2026] [::1]:61298 Accepted
+[Mon Jun  1 12:54:09 2026] [::1]:49193 Closing
+[Mon Jun  1 12:54:09 2026] [::1]:55475 Accepted
+[Mon Jun  1 12:54:09 2026] [::1]:61298 Closing
+[Mon Jun  1 12:54:09 2026] [::1]:59581 Accepted
+[Mon Jun  1 12:54:09 2026] [::1]:55475 Closing
+[Mon Jun  1 12:54:09 2026] [::1]:63655 Accepted
+[Mon Jun  1 12:54:09 2026] [::1]:59581 Closing
+[Mon Jun  1 12:54:09 2026] [::1]:60368 Accepted
+[Mon Jun  1 12:54:10 2026] [::1]:63655 Closing
+[Mon Jun  1 12:54:10 2026] [::1]:62645 Accepted
+[Mon Jun  1 12:54:10 2026] [::1]:60368 Closing
+[Mon Jun  1 12:54:10 2026] [::1]:54964 Accepted
+[Mon Jun  1 12:54:10 2026] [::1]:62645 Closing
+[Mon Jun  1 12:54:10 2026] [::1]:63843 Accepted
+[Mon Jun  1 12:54:10 2026] [::1]:54964 Closing
+[Mon Jun  1 12:54:10 2026] [::1]:62352 Accepted
+[Mon Jun  1 12:54:10 2026] [::1]:63843 [200]: GET /ui/css/variables.css
+[Mon Jun  1 12:54:10 2026] [::1]:53893 Accepted
+[Mon Jun  1 12:54:10 2026] [::1]:62352 [200]: GET /ui/css/typography.css
+[Mon Jun  1 12:54:10 2026] [::1]:59359 Accepted
+[Mon Jun  1 12:54:10 2026] [::1]:53893 [200]: GET /ui/css/grid.css
+[Mon Jun  1 12:54:10 2026] [::1]:64752 Accepted
+[Mon Jun  1 12:54:10 2026] [::1]:59359 [200]: GET /ui/css/sidebar.css
+[Mon Jun  1 12:54:10 2026] [::1]:63843 Closing
+[Mon Jun  1 12:54:10 2026] [::1]:65473 Accepted
+[Mon Jun  1 12:54:10 2026] [::1]:64752 [200]: GET /ui/css/components.css
+[Mon Jun  1 12:54:10 2026] [::1]:62352 Closing
+[Mon Jun  1 12:54:10 2026] [::1]:53170 Accepted
+[Mon Jun  1 12:54:10 2026] [::1]:65473 [200]: GET /ui/shared.css
+[Mon Jun  1 12:54:10 2026] [::1]:53893 Closing
+[Mon Jun  1 12:54:10 2026] [::1]:59359 Closing
+[Mon Jun  1 12:54:10 2026] [::1]:64752 Closing
+[Mon Jun  1 12:54:10 2026] [::1]:65473 Closing
+[Mon Jun  1 12:54:10 2026] [::1]:53170 Closing

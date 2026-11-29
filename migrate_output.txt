@@ -1,0 +1,7 @@
+
+CodeIgniter v4.7.0 Command Line Tool - Server Time: 2026-06-02 09:15:25 UTC+07:00
+
+Running all new migrations...
+	Running: (App) 2025-06-01-000002_App\Database\Migrations\CreateRekeningAnggota
+	Running: (App) 2025-06-02-000001_App\Database\Migrations\CreateKeuanganAnggotaTable
+Migrations complete.
