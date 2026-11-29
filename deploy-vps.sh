@@ -5,7 +5,11 @@ APP_DIR="/var/www/trunamangguh"
 DOMAIN="absen.trunamangguh.devcoreit.tech"
 DB_NAME="trunamangguh_orgsys_db"
 DB_USER="trunamangguh_usr"
-SQL_FILE="$APP_DIR/if0_41371433_orgsys (3).sql"
+SQL_FILE="$APP_DIR/database_latest.sql"
+if [ ! -f "$SQL_FILE" ]; then
+  SQL_FILE="$APP_DIR/if0_41371433_orgsys (3).sql"
+fi
+SYNC_DB="${1:-}"
 
 echo "=== [1/6] Memastikan PHP-FPM, ekstensi PHP, Composer, Nginx, dan MySQL terpasang ==="
 sudo apt-get update -y
@@ -30,9 +34,15 @@ if [ ! -f "$APP_DIR/.env" ]; then
   sudo mysql -e "GRANT ALL PRIVILEGES ON \`$DB_NAME\`.* TO '$DB_USER'@'localhost'; FLUSH PRIVILEGES;"
 
   TABLE_COUNT=$(sudo mysql -N -s -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='$DB_NAME';")
-  if [ "$TABLE_COUNT" -eq 0 ] && [ -f "$SQL_FILE" ]; then
-    echo "Mengimpor SQL awal ke $DB_NAME..."
-    sudo mysql "$DB_NAME" < "$SQL_FILE"
+  if [ "$TABLE_COUNT" -eq 0 ] || [ "$SYNC_DB" = "--sync-db" ]; then
+    if [ -f "$SQL_FILE" ]; then
+      echo "Mengimpor database terbaru ($SQL_FILE) ke $DB_NAME..."
+      if [ "$SYNC_DB" = "--sync-db" ]; then
+        sudo mysql -e "DROP DATABASE IF EXISTS \`$DB_NAME\`; CREATE DATABASE \`$DB_NAME\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+        sudo mysql -e "GRANT ALL PRIVILEGES ON \`$DB_NAME\`.* TO '$DB_USER'@'localhost'; FLUSH PRIVILEGES;"
+      fi
+      sed -E 's/DEFINER=`[^`]+`@`[^`]+`//g' "$SQL_FILE" | sudo mysql "$DB_NAME"
+    fi
   fi
 
   cat << EOF > "$APP_DIR/.env"
@@ -57,6 +67,15 @@ EOF
   echo "File .env dibuat. CI_ADMIN_PASSWORD=$ADMIN_PASS"
 else
   echo "File .env sudah ada, konfigurasi database dipertahankan."
+  if [ "$SYNC_DB" = "--sync-db" ] && [ -f "$SQL_FILE" ]; then
+    echo "Sinkronisasi ulang database ($SQL_FILE) ke $DB_NAME..."
+    sudo mysql -e "DROP DATABASE IF EXISTS \`$DB_NAME\`; CREATE DATABASE \`$DB_NAME\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+    DB_PASS_EXISTING=$(grep -E '^database.default.password' "$APP_DIR/.env" | cut -d '=' -f2- | xargs)
+    if [ -n "$DB_PASS_EXISTING" ]; then
+      sudo mysql -e "CREATE USER IF NOT EXISTS '$DB_USER'@'localhost' IDENTIFIED BY '$DB_PASS_EXISTING'; GRANT ALL PRIVILEGES ON \`$DB_NAME\`.* TO '$DB_USER'@'localhost'; FLUSH PRIVILEGES;"
+    fi
+    sed -E 's/DEFINER=`[^`]+`@`[^`]+`//g' "$SQL_FILE" | sudo mysql "$DB_NAME"
+  fi
 fi
 
 echo "=== [4/6] Amankan file & atur permission writable ==="
