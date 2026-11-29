@@ -80,6 +80,7 @@ fi
 
 echo "=== [4/6] Amankan file & atur permission writable ==="
 rm -f "$APP_DIR/public/fix_db.php"
+mkdir -p "$APP_DIR/writable/cache" "$APP_DIR/writable/logs" "$APP_DIR/writable/session" "$APP_DIR/writable/uploads" "$APP_DIR/writable/debugbar"
 sudo chown -R www-data:www-data "$APP_DIR/writable"
 sudo chmod -R 775 "$APP_DIR/writable"
 
