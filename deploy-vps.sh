@@ -84,13 +84,18 @@ sudo chown -R www-data:www-data "$APP_DIR/writable"
 sudo chmod -R 775 "$APP_DIR/writable"
 
 echo "=== [5/6] Konfigurasi Nginx untuk $DOMAIN ==="
-PHP_SOCK=$(ls /run/php/php*-fpm.sock | head -n 1)
-if [ -z "$PHP_SOCK" ]; then
-  echo "ERROR: Socket PHP-FPM tidak ditemukan di /run/php/"
-  exit 1
+if grep -q "443 ssl" /etc/nginx/sites-available/trunamangguh 2>/dev/null; then
+  echo "Konfigurasi Nginx SSL sudah ada, dipertahankan."
+  sudo sed -i 's|root /var/www/trunamangguh/public;|root /var/www/trunamangguh;|g' /etc/nginx/sites-available/trunamangguh
+else
+  PHP_SOCK=$(ls /run/php/php*-fpm.sock | head -n 1)
+  if [ -z "$PHP_SOCK" ]; then
+    echo "ERROR: Socket PHP-FPM tidak ditemukan di /run/php/"
+    exit 1
+  fi
+  sed "s|__PHP_FPM_SOCK__|$PHP_SOCK|g" "$APP_DIR/nginx.trunamangguh.conf" | sudo tee /etc/nginx/sites-available/trunamangguh >/dev/null
+  sudo ln -sf /etc/nginx/sites-available/trunamangguh /etc/nginx/sites-enabled/trunamangguh
 fi
-sed "s|__PHP_FPM_SOCK__|$PHP_SOCK|g" "$APP_DIR/nginx.trunamangguh.conf" | sudo tee /etc/nginx/sites-available/trunamangguh >/dev/null
-sudo ln -sf /etc/nginx/sites-available/trunamangguh /etc/nginx/sites-enabled/trunamangguh
 sudo nginx -t && sudo systemctl reload nginx
 
 echo "=== [6/6] Memasang SSL Let's Encrypt (jika belum ada) ==="
