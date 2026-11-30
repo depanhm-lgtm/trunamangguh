@@ -87,7 +87,7 @@ class LandingController extends BaseController
         $archivedAnggota = $db->table('anggota')
             ->where('status_aktif', 0)
             ->where('status_pending', 0)
-            ->orderBy('CAST(COALESCE(nomor_absen, 999999) AS UNSIGNED)', 'ASC')
+            ->orderBy('CASE WHEN nomor_absen IS NULL THEN 999999 ELSE CAST(nomor_absen AS UNSIGNED) END', 'ASC', false)
             ->orderBy('nama_lengkap', 'ASC')
             ->get()
             ->getResultArray();
