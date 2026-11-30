@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Absen Truna - Sistem Manajemen Organisasi Truna</title>
+    <title>Absen Truna - St. Yowana Karya Truna Desa Mangguh</title>
+    <link rel="icon" type="image/jpeg" href="<?= base_url('assets/images/bali/truna_logo.jpg') ?>">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -59,16 +60,135 @@
         }
 
         .brand-mark {
-            width: 34px;
-            height: 34px;
-            border-radius: 9px;
-            background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(245, 158, 11, 0.08));
-            border: 1px solid rgba(251, 191, 36, 0.35);
-            color: var(--amber-400);
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(251, 191, 36, 0.45);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 1rem;
+            background: #09090b;
+            box-shadow: 0 0 16px rgba(245, 158, 11, 0.22);
+        }
+
+        .brand-mark img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Balinese Slideshow & Graffiti Banner */
+        .bali-carousel {
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--border-strong);
+            background: #09090b;
+            margin-top: 1.25rem;
+            position: relative;
+        }
+
+        .bali-slide-item {
+            height: 380px;
+            position: relative;
+            overflow: hidden;
+            background: #09090b;
+        }
+
+        .bali-slide-item img.slide-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            filter: contrast(1.04) brightness(0.92);
+        }
+
+        .slide-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(9, 9, 11, 0.12) 0%, rgba(9, 9, 11, 0.45) 55%, rgba(9, 9, 11, 0.94) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.75rem 2rem;
+            text-align: left;
+        }
+
+        .graffiti-stage {
+            height: 100%;
+            width: 100%;
+            background:
+                radial-gradient(ellipse 70% 60% at 50% 50%, rgba(245, 158, 11, 0.24) 0%, rgba(180, 83, 9, 0.08) 50%, transparent 80%),
+                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.015) 0px, rgba(255, 255, 255, 0.015) 2px, transparent 2px, transparent 14px),
+                #09090b;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            text-align: center;
+        }
+
+        .graffiti-logo-badge {
+            width: 78px;
+            height: 78px;
+            border-radius: 18px;
+            border: 2px solid rgba(251, 191, 36, 0.55);
+            overflow: hidden;
+            margin-bottom: 1rem;
+            box-shadow: 0 0 32px rgba(245, 158, 11, 0.35);
+        }
+
+        .graffiti-logo-badge img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .graffiti-title {
+            font-size: clamp(2rem, 5vw, 3.6rem);
+            font-weight: 900;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            line-height: 1;
+            margin: 0;
+            background: linear-gradient(180deg, #fef3c7 0%, #fbbf24 45%, #b45309 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.85)) drop-shadow(0 0 24px rgba(245, 158, 11, 0.4));
+            transform: skewX(-6deg);
+        }
+
+        .graffiti-sub {
+            margin-top: 0.75rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: #d4d4d8;
+        }
+
+        .ornament-corner {
+            position: absolute;
+            width: 76px;
+            height: 76px;
+            opacity: 0.55;
+            pointer-events: none;
+        }
+        .ornament-tl { top: 14px; left: 14px; }
+        .ornament-tr { top: 14px; right: 14px; transform: scaleX(-1); }
+        .ornament-bl { bottom: 14px; left: 14px; transform: scaleY(-1); }
+        .ornament-br { bottom: 14px; right: 14px; transform: scale(-1, -1); }
+
+        @media (max-width: 768px) {
+            .bali-slide-item {
+                height: 270px;
+            }
+            .slide-overlay {
+                padding: 1.15rem 1.25rem;
+            }
         }
 
         .nav-link {
@@ -292,8 +412,8 @@
     <nav class="navbar navbar-expand-lg fixed-top">
         <div class="container">
             <a class="navbar-brand" href="<?= base_url() ?>">
-                <span class="brand-mark"><i class="bi bi-shield-check"></i></span>
-                <span>Absen Truna</span>
+                <span class="brand-mark"><img src="<?= base_url('assets/images/bali/truna_logo.jpg') ?>" alt="Logo Truna Mangguh"></span>
+                <span>Truna Mangguh</span>
             </a>
             <button class="navbar-toggler border-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>

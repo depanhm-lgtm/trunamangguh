@@ -71,6 +71,72 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Balinese Cultural & Graffiti Slideshow -->
+            <div id="baliShowcaseCarousel" class="carousel slide carousel-fade bali-carousel" data-bs-ride="carousel" data-bs-interval="4500">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#baliShowcaseCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Truna Mangguh"></button>
+                    <button type="button" data-bs-target="#baliShowcaseCarousel" data-bs-slide-to="1" aria-label="Barong Ket"></button>
+                    <button type="button" data-bs-target="#baliShowcaseCarousel" data-bs-slide-to="2" aria-label="Rangda"></button>
+                </div>
+
+                <div class="carousel-inner">
+                    <!-- Slide 1: Graffiti & Logo Truna Mangguh -->
+                    <div class="carousel-item active">
+                        <div class="bali-slide-item">
+                            <div class="graffiti-stage">
+                                <!-- Balinese Ukiran Corner Ornaments -->
+                                <?php foreach (['ornament-tl', 'ornament-tr', 'ornament-bl', 'ornament-br'] as $cornerClass): ?>
+                                    <svg class="ornament-corner <?= $cornerClass ?>" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M6 6 H58 C42 18 28 24 22 40 C16 24 12 18 6 6 Z" stroke="#fbbf24" stroke-width="2" fill="rgba(245,158,11,0.12)"/>
+                                        <path d="M6 6 V58 C18 42 24 28 40 22" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+                                        <circle cx="18" cy="18" r="4" fill="#fbbf24"/>
+                                    </svg>
+                                <?php endforeach; ?>
+
+                                <div class="graffiti-logo-badge">
+                                    <img src="<?= base_url('assets/images/bali/truna_logo.jpg') ?>" alt="Logo Truna Mangguh">
+                                </div>
+                                <h2 class="graffiti-title">TRUNA MANGGUH</h2>
+                                <div class="graffiti-sub">St. Yowana Karya Truna &bull; Desa Mangguh</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2: Barong Ket & Ornamen Bali -->
+                    <div class="carousel-item">
+                        <div class="bali-slide-item">
+                            <img class="slide-photo" src="<?= base_url('assets/images/bali/slide_barong.jpg') ?>" alt="Barong Ket Truna Mangguh">
+                            <div class="slide-overlay">
+                                <span class="badge rounded-pill mb-2 px-3 py-1" style="width: fit-content; background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.35); font-size: 0.72rem;">Karakter &amp; Ornamen Bali</span>
+                                <h4 class="fw-bold mb-1" style="color: #fafafa;">Barong Ket — Simbol Dharma &amp; Kebajikan</h4>
+                                <p class="mb-0" style="color: #d4d4d8; font-size: 0.88rem; max-width: 560px;">Menjaga keharmonisan, persatuan, dan semangat gotong royong yowana Desa Mangguh.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3: Rangda & Ornamen Bali -->
+                    <div class="carousel-item">
+                        <div class="bali-slide-item">
+                            <img class="slide-photo" src="<?= base_url('assets/images/bali/slide_rangda.jpg') ?>" alt="Rangda Bali Truna Mangguh">
+                            <div class="slide-overlay">
+                                <span class="badge rounded-pill mb-2 px-3 py-1" style="width: fit-content; background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.35); font-size: 0.72rem;">Warisan Budaya Adiluhung</span>
+                                <h4 class="fw-bold mb-1" style="color: #fafafa;">Rangda — Keseimbangan Rwa Bhineda</h4>
+                                <p class="mb-0" style="color: #d4d4d8; font-size: 0.88rem; max-width: 560px;">Filosofi keseimbangan tradisi Bali yang menuntun ketertiban dan tanggung jawab organisasi.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="carousel-control-prev" type="button" data-bs-target="#baliShowcaseCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#baliShowcaseCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
         </div>
     </div>
 </section>

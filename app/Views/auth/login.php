@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Absen Truna</title>
+    <title>Login - Truna Mangguh</title>
+    <link rel="icon" type="image/jpeg" href="<?= base_url('assets/images/bali/truna_logo.jpg') ?>">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,8 +61,8 @@
         .welcome-panel {
             padding: 44px 40px;
             background:
-                radial-gradient(circle at 20% 90%, rgba(245, 158, 11, 0.18) 0%, transparent 55%),
-                linear-gradient(160deg, #121216 0%, #09090b 100%);
+                linear-gradient(160deg, rgba(18, 18, 22, 0.86) 0%, rgba(9, 9, 11, 0.94) 100%),
+                url('<?= base_url('assets/images/bali/slide_barong.jpg') ?>') center/cover no-repeat;
             border-right: 1px solid var(--border-subtle);
             display: flex;
             flex-direction: column;
@@ -81,16 +82,21 @@
         }
 
         .brand-mark {
-            width: 36px;
-            height: 36px;
+            width: 38px;
+            height: 38px;
             border-radius: 9px;
-            background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(245, 158, 11, 0.08));
-            border: 1px solid rgba(251, 191, 36, 0.35);
-            color: var(--amber-400);
+            overflow: hidden;
+            border: 1px solid rgba(251, 191, 36, 0.45);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.05rem;
+            background: #09090b;
+        }
+
+        .brand-mark img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
         .welcome-copy {
@@ -422,8 +428,8 @@
     <!-- Left Panel: Brand & Overview -->
     <div class="welcome-panel">
         <a class="brand-row" href="<?= base_url() ?>">
-            <span class="brand-mark"><i class="bi bi-shield-check"></i></span>
-            <span>Absen Truna</span>
+            <span class="brand-mark"><img src="<?= base_url('assets/images/bali/truna_logo.jpg') ?>" alt="Logo Truna Mangguh"></span>
+            <span>Truna Mangguh</span>
         </a>
 
         <div class="welcome-copy">
