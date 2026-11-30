@@ -72,6 +72,7 @@ class KehadiranController extends BaseController
             ->where('tanggal_kegiatan <=', $end)
             ->where('status', 'aktif')
             ->orderBy('tanggal_kegiatan', 'ASC')
+            ->orderBy('id', 'ASC')
             ->findAll();
 
         // 3. Ambil Kehadiran Kegiatan
