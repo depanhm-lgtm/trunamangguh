@@ -5,31 +5,169 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Absen Truna</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link href="<?= base_url('ui/css/login.css?v=2') ?>" rel="stylesheet">
     <style>
-        /* Two View Modes Selector Styling */
+        :root {
+            --primary: #0ea5e9;
+            --primary-dark: #0284c7;
+            --navy-950: #090f1d;
+            --navy-900: #0f172a;
+            --slate-900: #0f172a;
+            --slate-700: #334155;
+            --slate-500: #64748b;
+            --slate-200: #e2e8f0;
+            --slate-100: #f1f5f9;
+            --slate-50: #f8fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background:
+                radial-gradient(circle at 85% 18%, rgba(14, 165, 233, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 12% 85%, rgba(56, 189, 248, 0.14) 0%, transparent 40%),
+                linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 58%, #0c3b5e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+            color: var(--slate-900);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .login-shell {
+            width: 100%;
+            max-width: 980px;
+            background: #ffffff;
+            border-radius: 22px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1.08fr 0.92fr;
+            box-shadow: 0 32px 72px rgba(2, 6, 23, 0.52);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .login-left {
+            padding: 42px 44px 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 28px;
+        }
+
+        .login-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            text-decoration: none;
+            color: var(--slate-900);
+            font-weight: 800;
+            font-size: 1.2rem;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            box-shadow: 0 6px 14px rgba(14, 165, 233, 0.28);
+        }
+
+        .back-link {
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--slate-500);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: var(--primary-dark);
+            background: var(--slate-100);
+        }
+
+        .login-form-header {
+            margin-bottom: 24px;
+        }
+
+        .login-form-header h1 {
+            margin: 0 0 6px;
+            font-size: 1.65rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            color: var(--slate-900);
+        }
+
+        .login-form-header p {
+            margin: 0;
+            font-size: 0.92rem;
+            color: var(--slate-500);
+        }
+
+        .alert-error {
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+            border-left: 4px solid #ef4444;
+            padding: 11px 14px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            font-size: 0.86rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* View Mode Selector */
         .view-mode-container {
             margin-bottom: 20px;
         }
+
         .view-mode-label {
             display: block;
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: #64748b;
+            letter-spacing: 0.05em;
+            color: var(--slate-500);
             margin-bottom: 8px;
         }
+
         .view-mode-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 12px;
+            gap: 10px;
         }
+
         .view-mode-card {
-            border: 2px solid #e2e8f0;
+            border: 1.5px solid var(--slate-200);
             border-radius: 12px;
-            padding: 12px 10px;
+            padding: 11px 12px;
             cursor: pointer;
             transition: all 0.2s ease;
             background: #ffffff;
@@ -39,103 +177,319 @@
             position: relative;
             user-select: none;
         }
+
         .view-mode-card:hover {
             border-color: #94a3b8;
-            background: #f8fafc;
+            background: var(--slate-50);
         }
+
         .view-mode-card.active {
-            border-color: #0284c7;
+            border-color: var(--primary-dark);
             background: #f0f9ff;
-            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.15);
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.14);
         }
+
         .view-mode-card input[type="radio"] {
             position: absolute;
             opacity: 0;
             pointer-events: none;
         }
+
         .view-mode-icon {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            background: #f1f5f9;
-            color: #475569;
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            background: var(--slate-100);
+            color: var(--slate-700);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.25rem;
+            font-size: 1.15rem;
             transition: all 0.2s ease;
             flex-shrink: 0;
         }
+
         .view-mode-card.active .view-mode-icon {
-            background: #0284c7;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
             color: #ffffff;
         }
+
         .view-mode-text {
             display: flex;
             flex-direction: column;
-            line-height: 1.2;
+            line-height: 1.25;
             overflow: hidden;
         }
+
         .view-mode-title {
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             font-weight: 700;
-            color: #1e293b;
+            color: var(--slate-900);
         }
+
         .view-mode-sub {
-            font-size: 0.7rem;
-            color: #64748b;
-            margin-top: 2px;
+            font-size: 0.72rem;
+            color: var(--slate-500);
         }
+
         .view-mode-check {
             margin-left: auto;
-            color: #0284c7;
-            font-size: 1.1rem;
+            color: var(--primary-dark);
+            font-size: 1rem;
             display: none;
             flex-shrink: 0;
         }
+
         .view-mode-card.active .view-mode-check {
             display: block;
+        }
+
+        /* Form Inputs */
+        .field-group {
+            margin-bottom: 16px;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--slate-700);
+            margin-bottom: 6px;
+        }
+
+        .input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            color: var(--slate-500);
+            font-size: 1rem;
+            pointer-events: none;
+        }
+
+        .form-control {
+            width: 100%;
+            height: 46px;
+            padding: 0 42px 0 40px;
+            border: 1.5px solid var(--slate-200);
+            border-radius: 11px;
+            font-family: inherit;
+            font-size: 0.94rem;
+            color: var(--slate-900);
+            background: var(--slate-50);
+            transition: all 0.2s ease;
+            outline: none;
+        }
+
+        .form-control:focus {
+            background: #ffffff;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.14);
+        }
+
+        .toggle-pw {
+            position: absolute;
+            right: 10px;
+            background: transparent;
+            border: none;
+            color: var(--slate-500);
+            cursor: pointer;
+            padding: 6px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .toggle-pw:hover {
+            color: var(--slate-900);
+            background: var(--slate-100);
+        }
+
+        .btn-login {
+            width: 100%;
+            height: 48px;
+            margin-top: 6px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 0.96rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 10px 22px rgba(14, 165, 233, 0.28);
+            transition: all 0.2s ease;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 14px 28px rgba(2, 132, 199, 0.36);
+        }
+
+        .login-footer {
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid var(--slate-100);
+            text-align: center;
+            font-size: 0.78rem;
+            color: var(--slate-500);
+        }
+
+        /* Right Executive Panel */
+        .login-right {
+            background:
+                radial-gradient(circle at 80% 15%, rgba(56, 189, 248, 0.22) 0%, transparent 50%),
+                linear-gradient(155deg, #0f172a 0%, #0c3b5e 100%);
+            color: #ffffff;
+            padding: 44px 38px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .panel-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(14, 165, 233, 0.16);
+            border: 1px solid rgba(56, 189, 248, 0.32);
+            color: #7dd3fc;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            width: fit-content;
+            margin-bottom: 18px;
+        }
+
+        .login-right h2 {
+            margin: 0 0 12px;
+            font-size: 1.55rem;
+            font-weight: 800;
+            line-height: 1.25;
+            letter-spacing: -0.02em;
+        }
+
+        .login-right > div > p {
+            margin: 0 0 28px;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .highlight-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 13px 14px;
+            border-radius: 13px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .highlight-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            background: rgba(56, 189, 248, 0.18);
+            color: #7dd3fc;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            flex-shrink: 0;
+        }
+
+        .highlight-item strong {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .highlight-item span {
+            display: block;
+            font-size: 0.78rem;
+            color: #94a3b8;
+            line-height: 1.4;
+        }
+
+        .panel-note {
+            margin-top: 24px;
+            font-size: 0.78rem;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        @media (max-width: 860px) {
+            .login-shell {
+                grid-template-columns: 1fr;
+                max-width: 480px;
+            }
+            .login-right {
+                display: none;
+            }
+            .login-left {
+                padding: 32px 24px 28px;
+            }
         }
     </style>
 </head>
 <body>
 
-<!-- Background Ambient Wave/Blobs -->
-<div class="bg-blobs">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
-</div>
-
-<div class="login-wrapper">
+<div class="login-shell">
     <!-- Left Side - Login Form -->
     <div class="login-left">
-        <div class="login-brand">
-            <div class="login-brand-icon">
-                <i class="bi bi-shield-check"></i>
-            </div>
-            <span>Absen Truna</span>
+        <div class="top-row">
+            <a class="login-brand" href="<?= base_url() ?>">
+                <span class="brand-mark"><i class="bi bi-shield-check"></i></span>
+                <span>Absen Truna</span>
+            </a>
+            <a class="back-link" href="<?= base_url() ?>">
+                <i class="bi bi-arrow-left"></i> Beranda
+            </a>
         </div>
-        
+
         <div class="login-form-header">
-            <h2>Login Sistem</h2>
-            <p>Silakan pilih tampilan dan masukkan akun Anda.</p>
+            <h1>Login Sistem</h1>
+            <p>Pilih mode tampilan dan masuk dengan akun pengurus Anda.</p>
         </div>
-        
+
         <?php if (session()->getFlashdata('error')) : ?>
-            <div class="alert" style="background:#fee2e2; color:#b91c1c; border-left: 4px solid #ef4444; padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; font-size: 0.85rem;">
-                <?= session()->getFlashdata('error') ?>
+            <div class="alert-error">
+                <i class="bi bi-exclamation-circle-fill"></i>
+                <span><?= session()->getFlashdata('error') ?></span>
             </div>
         <?php endif; ?>
-        
+
         <form action="<?= base_url('login') ?>" method="post" id="loginForm">
             <?= csrf_field() ?>
-            
+
             <!-- 2 Pilihan Tampilan: PC atau Ponsel -->
             <div class="view-mode-container">
-                <label class="view-mode-label"><i class="bi bi-sliders me-1"></i> Pilih Mode Tampilan:</label>
+                <label class="view-mode-label"><i class="bi bi-sliders"></i> Mode Tampilan</label>
                 <div class="view-mode-grid">
-                    <!-- Opsi 1: Tampilan PC -->
                     <label class="view-mode-card active" id="cardModePc" onclick="selectMode('pc')">
                         <input type="radio" name="view_mode" id="radioPc" value="pc" checked>
                         <div class="view-mode-icon">
@@ -150,7 +504,6 @@
                         </div>
                     </label>
 
-                    <!-- Opsi 2: Tampilan Ponsel -->
                     <label class="view-mode-card" id="cardModePonsel" onclick="selectMode('ponsel')">
                         <input type="radio" name="view_mode" id="radioPonsel" value="ponsel">
                         <div class="view-mode-icon">
@@ -166,57 +519,72 @@
                     </label>
                 </div>
             </div>
-            
-            <div class="form-group">
-                <i class="bi bi-person"></i>
-                <input type="text" class="form-control" name="username" placeholder="Username" required autofocus value="<?= old('username') ?>">
+
+            <div class="field-group">
+                <label class="field-label" for="username">Username</label>
+                <div class="input-wrap">
+                    <i class="bi bi-person input-icon"></i>
+                    <input type="text" id="username" class="form-control" name="username" placeholder="Masukkan username" required autofocus value="<?= old('username') ?>">
+                </div>
             </div>
-            
-            <div class="form-group">
-                <i class="bi bi-lock"></i>
-                <input type="password" class="form-control" name="password" placeholder="Password" required>
+
+            <div class="field-group">
+                <label class="field-label" for="password">Password</label>
+                <div class="input-wrap">
+                    <i class="bi bi-lock input-icon"></i>
+                    <input type="password" id="password" class="form-control" name="password" placeholder="Masukkan password" required>
+                    <button type="button" class="toggle-pw" id="togglePw" aria-label="Tampilkan password">
+                        <i class="bi bi-eye"></i>
+                    </button>
+                </div>
             </div>
-            
-            <button type="submit" class="btn-login" id="btnLogin">Masuk ke Sistem</button>
+
+            <button type="submit" class="btn-login" id="btnLogin">
+                <i class="bi bi-display"></i> Masuk (Tampilan PC)
+            </button>
         </form>
-        
+
         <div class="login-footer">
             &copy; <?= date('Y') ?> St. Yowana Karya Truna Desa Mangguh
         </div>
     </div>
-    
-    <!-- Right Side - Illustration -->
+
+    <!-- Right Side - Executive Info Panel -->
     <div class="login-right">
-        <div class="illustration-box">
-            <!-- Isometric illustration with PC & Smartphone theme -->
-            <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Desk/Surface -->
-                <path d="M50 250 L200 170 L350 250 L200 330 Z" fill="#b2dfdb" opacity="0.3"/>
-                <!-- Laptop Base -->
-                <path d="M100 220 L230 150 L260 170 L130 240 Z" fill="#cfd8dc"/>
-                <!-- Laptop Keyboard Area -->
-                <path d="M115 220 L225 160 L245 175 L135 235 Z" fill="#90a4ae"/>
-                <!-- Laptop Screen (open) -->
-                <path d="M230 150 L100 220 L100 120 L230 50 Z" fill="#eceff1"/>
-                <!-- Screen Content (Website UI) -->
-                <path d="M110 205 L220 145 L220 65 L110 125 Z" fill="#ffffff"/>
-                <rect x="130" y="100" width="55" height="35" transform="skewY(-28)" fill="#0284c7" opacity="0.25"/>
-                <line x1="120" y1="130" x2="180" y2="98" stroke="#0284c7" stroke-width="4"/>
-                <line x1="120" y1="145" x2="160" y2="123" stroke="#38bdf8" stroke-width="4"/>
-                
-                <!-- Smartphone Stand / Device on Desk -->
-                <path d="M270 230 L300 215 L320 225 L290 240 Z" fill="#b0bec5"/>
-                <rect x="275" y="150" width="40" height="75" rx="6" fill="#1e293b"/>
-                <rect x="278" y="155" width="34" height="60" rx="3" fill="#0284c7"/>
-                <circle cx="295" cy="220" r="3" fill="#ffffff" opacity="0.6"/>
-                <rect x="282" y="162" width="26" height="5" rx="2" fill="#ffffff" opacity="0.8"/>
-                <rect x="282" y="172" width="18" height="3" rx="1" fill="#ffffff" opacity="0.6"/>
-                <rect x="282" y="180" width="22" height="3" rx="1" fill="#ffffff" opacity="0.6"/>
-                
-                <!-- Coffee Cup -->
-                <path d="M65 220 L85 210 L85 230 L65 240 Z" fill="#ffffff"/>
-                <path d="M65 220 L85 210 L90 212 L70 222 Z" fill="#0284c7"/>
-            </svg>
+        <div>
+            <div class="panel-pill">
+                <i class="bi bi-shield-lock-fill"></i> Portal Administrasi
+            </div>
+            <h2>Kelola Organisasi Lebih Tertib &amp; Transparan</h2>
+            <p>Satu dasbor terpadu untuk pencatatan presensi, jadwal rotasi adat, hingga manajemen kas dan denda anggota.</p>
+
+            <div class="highlight-list">
+                <div class="highlight-item">
+                    <div class="highlight-icon"><i class="bi bi-calendar2-check"></i></div>
+                    <div>
+                        <strong>Presensi &amp; Denda Otomatis</strong>
+                        <span>Rekap kehadiran kegiatan dan perhitungan denda real-time.</span>
+                    </div>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-icon"><i class="bi bi-arrow-repeat"></i></div>
+                    <div>
+                        <strong>Rotasi Tugas Adat</strong>
+                        <span>Pengaturan jadwal Mekemit, Nunas, Malang, dan Pesuan Ambu.</span>
+                    </div>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-icon"><i class="bi bi-wallet2"></i></div>
+                    <div>
+                        <strong>Kas, Nota &amp; Rekening</strong>
+                        <span>Pembayaran denda FIFO, mutasi saldo, dan ekspor PDF/Excel.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-note">
+            <i class="bi bi-lock-fill"></i> Koneksi terenkripsi &bull; Akses khusus pengurus terdaftar
         </div>
     </div>
 </div>
@@ -233,16 +601,27 @@
             cardPonsel.classList.add('active');
             cardPc.classList.remove('active');
             radioPonsel.checked = true;
-            btnLogin.innerHTML = '<i class="bi bi-phone me-1"></i> Masuk (Tampilan Ponsel)';
+            btnLogin.innerHTML = '<i class="bi bi-phone"></i> Masuk (Tampilan Ponsel)';
         } else {
             cardPc.classList.add('active');
             cardPonsel.classList.remove('active');
             radioPc.checked = true;
-            btnLogin.innerHTML = '<i class="bi bi-display me-1"></i> Masuk (Tampilan PC)';
+            btnLogin.innerHTML = '<i class="bi bi-display"></i> Masuk (Tampilan PC)';
         }
     }
 
-    // Auto-detect mobile screen on load if user hasn't explicitly chosen
+    document.getElementById('togglePw')?.addEventListener('click', function() {
+        const pwInput = document.getElementById('password');
+        const icon = this.querySelector('i');
+        if (pwInput.type === 'password') {
+            pwInput.type = 'text';
+            icon.className = 'bi bi-eye-slash';
+        } else {
+            pwInput.type = 'password';
+            icon.className = 'bi bi-eye';
+        }
+    });
+
     window.addEventListener('DOMContentLoaded', () => {
         if (window.innerWidth <= 768) {
             selectMode('ponsel');
