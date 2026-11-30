@@ -15,8 +15,7 @@ class KegiatanController extends BaseController
     public function daftar()
     {
         $data['activities'] = $this->kegiatanModel
-            ->orderBy('tanggal_kegiatan', 'DESC')
-            ->orderBy('id', 'DESC')
+            ->orderBy('id', 'ASC')
             ->findAll();
         $data['title'] = 'Daftar Kegiatan';
         return $this->renderView('kegiatan/daftar', $data);
