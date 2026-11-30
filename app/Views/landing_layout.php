@@ -251,7 +251,10 @@
 
         /* Hero Section with Balinese Barong Background & Warm Amber Glow */
         .hero {
-            padding: calc(var(--header-height) + 64px) 0 72px;
+            padding: calc(var(--header-height) + 72px) 0 84px;
+            min-height: 76vh;
+            display: flex;
+            align-items: center;
             background:
                 radial-gradient(ellipse 75% 48% at 50% 62%, rgba(217, 119, 6, 0.22) 0%, rgba(180, 83, 9, 0.08) 45%, transparent 75%),
                 linear-gradient(180deg, rgba(9, 9, 11, 0.55) 0%, rgba(9, 9, 11, 0.72) 55%, var(--bg-base) 100%),
