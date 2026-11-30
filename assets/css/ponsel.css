@@ -1,0 +1,466 @@
+/**
+ * ABSEN TRUNA - PONSEL / MOBILE STYLESHEET
+ * Designed for Android & iOS smartphone viewports (360px - 480px+)
+ */
+
+:root {
+    --mobile-primary: #0284c7;
+    --mobile-primary-dark: #0369a1;
+    --mobile-primary-light: #e0f2fe;
+    --mobile-accent: #38bdf8;
+    --mobile-bg: #f8fafc;
+    --mobile-card-bg: #ffffff;
+    --mobile-text: #0f172a;
+    --mobile-text-muted: #64748b;
+    --mobile-border: #e2e8f0;
+    --mobile-success: #10b981;
+    --mobile-warning: #f59e0b;
+    --mobile-danger: #ef4444;
+    --mobile-info: #06b6d4;
+    --mobile-header-height: 60px;
+    --mobile-bottom-height: 65px;
+    --mobile-radius: 16px;
+    --mobile-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+    --mobile-shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+body.layout-ponsel {
+    margin: 0;
+    padding: 0;
+    background-color: var(--mobile-bg);
+    color: var(--mobile-text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+    padding-top: var(--mobile-header-height);
+    padding-bottom: calc(var(--mobile-bottom-height) + 20px);
+}
+
+/* TOP APP BAR */
+.ponsel-topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--mobile-header-height);
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    z-index: 1040;
+    box-shadow: 0 2px 10px rgba(2, 132, 199, 0.25);
+}
+
+.ponsel-topbar .topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: -0.3px;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.ponsel-topbar .topbar-brand i {
+    font-size: 1.25rem;
+}
+
+.ponsel-topbar .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-switch-pc {
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.btn-switch-pc:hover, .btn-switch-pc:active {
+    background: #ffffff;
+    color: var(--mobile-primary);
+}
+
+/* BOTTOM NAVIGATION BAR */
+.ponsel-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: var(--mobile-bottom-height);
+    background: #ffffff;
+    border-top: 1px solid var(--mobile-border);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 1040;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.ponsel-bottom-nav .nav-item-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--mobile-text-muted);
+    text-decoration: none;
+    font-size: 0.7rem;
+    font-weight: 500;
+    transition: color 0.15s ease, transform 0.15s ease;
+    position: relative;
+}
+
+.ponsel-bottom-nav .nav-item-btn i {
+    font-size: 1.35rem;
+    margin-bottom: 2px;
+    transition: transform 0.15s ease;
+}
+
+.ponsel-bottom-nav .nav-item-btn.active {
+    color: var(--mobile-primary);
+    font-weight: 700;
+}
+
+.ponsel-bottom-nav .nav-item-btn.active i {
+    transform: translateY(-2px);
+}
+
+.ponsel-bottom-nav .nav-item-btn.active::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 28px;
+    height: 3px;
+    background: var(--mobile-primary);
+    border-radius: 0 0 4px 4px;
+}
+
+/* CARDS & CONTAINERS */
+.ponsel-container {
+    padding: 14px 16px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.ponsel-card {
+    background: var(--mobile-card-bg);
+    border-radius: var(--mobile-radius);
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--mobile-shadow);
+    border: 1px solid var(--mobile-border);
+}
+
+.ponsel-card-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--mobile-text);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* BANNER HEADER IN PONSEL */
+.ponsel-hero {
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    border-radius: var(--mobile-radius);
+    color: #ffffff;
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 8px 20px -4px rgba(2, 132, 199, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.ponsel-hero::after {
+    content: '';
+    position: absolute;
+    right: -20px;
+    bottom: -20px;
+    width: 120px;
+    height: 120px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+}
+
+.ponsel-hero h4 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.ponsel-hero p {
+    font-size: 0.8rem;
+    opacity: 0.9;
+    margin-bottom: 0;
+}
+
+/* STATS MINI TILES */
+.ponsel-stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.ponsel-stat-tile {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 14px;
+    border: 1px solid var(--mobile-border);
+    box-shadow: var(--mobile-shadow);
+    display: flex;
+    flex-direction: column;
+}
+
+.ponsel-stat-tile .stat-label {
+    font-size: 0.72rem;
+    color: var(--mobile-text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.ponsel-stat-tile .stat-value {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--mobile-text);
+    margin-top: 4px;
+}
+
+.ponsel-stat-tile .stat-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+/* QUICK ACTION BUTTONS */
+.ponsel-quick-actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+    text-align: center;
+}
+
+.ponsel-action-item {
+    background: #ffffff;
+    border: 1px solid var(--mobile-border);
+    border-radius: 14px;
+    padding: 12px 6px;
+    text-decoration: none;
+    color: var(--mobile-text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.ponsel-action-item:active {
+    transform: scale(0.96);
+    background-color: var(--mobile-primary-light);
+}
+
+.ponsel-action-item .action-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    margin-bottom: 6px;
+}
+
+.ponsel-action-item .action-name {
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+/* MEMBER ATTENDANCE CARD LIST */
+.ponsel-member-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    border: 1px solid var(--mobile-border);
+    box-shadow: var(--mobile-shadow);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.ponsel-member-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+}
+
+.ponsel-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+}
+
+.ponsel-member-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--mobile-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ponsel-member-sub {
+    font-size: 0.72rem;
+    color: var(--mobile-text-muted);
+}
+
+/* ATTENDANCE BUTTON GROUP ON MOBILE */
+.ponsel-status-group {
+    display: flex;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+.ponsel-status-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid var(--mobile-border);
+    background: #f1f5f9;
+    color: var(--mobile-text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.ponsel-status-btn.btn-h.active {
+    background: #dcfce7;
+    color: #15803d;
+    border-color: #86efac;
+}
+
+.ponsel-status-btn.btn-i.active {
+    background: #fef9c3;
+    color: #a16207;
+    border-color: #fde047;
+}
+
+.ponsel-status-btn.btn-a.active {
+    background: #fee2e2;
+    color: #b91c1c;
+    border-color: #fca5a5;
+}
+
+/* OFF-CANVAS / BOTTOM DRAWER MENU */
+.offcanvas-ponsel {
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    max-height: 85vh;
+}
+
+.ponsel-menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 10px 0;
+}
+
+.ponsel-menu-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: var(--mobile-text);
+    padding: 12px 6px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid var(--mobile-border);
+    transition: all 0.15s ease;
+}
+
+.ponsel-menu-tile:active {
+    background: var(--mobile-primary-light);
+    transform: scale(0.97);
+}
+
+.ponsel-menu-tile i {
+    font-size: 1.5rem;
+    margin-bottom: 6px;
+    color: var(--mobile-primary);
+}
+
+.ponsel-menu-tile span {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* =========================================================
+ * FIXED MOBILE SHELL (max-width 440px)
+ * Menjaga tampilan Mode Ponsel tetap proporsional & rapi
+ * baik di HP maupun saat dibuka dari layar desktop/laptop.
+ * ========================================================= */
+@media (min-width: 481px) {
+    body.layout-ponsel {
+        background-color: #e2e8f0;
+    }
+    .ponsel-topbar,
+    .ponsel-bottom-nav,
+    .offcanvas-ponsel {
+        max-width: 440px;
+        left: 50% !important;
+        right: auto !important;
+        width: 100%;
+        transform: translateX(-50%);
+    }
+    .ponsel-container {
+        max-width: 440px;
+        width: 100%;
+        min-height: calc(100vh - var(--mobile-header-height) - var(--mobile-bottom-height));
+        margin: 0 auto;
+        background-color: var(--mobile-bg);
+        box-shadow: 0 0 36px rgba(15, 23, 42, 0.12);
+    }
+}
