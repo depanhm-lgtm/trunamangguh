@@ -135,7 +135,8 @@ class KeuanganAnggotaController extends BaseController
         $description = (string) ($this->request->getPost('keterangan') ?? '');
 
         // Gunakan DendaService::bayarDenda untuk pembayaran FIFO denda kehadiran/rotasi global
-        $res = $this->dendaService->bayarDenda($memberId, $amount, $description, (int) session()->get('user_id'));
+        $operatorId = (int) (session()->get('id') ?? session()->get('user_id') ?? 0);
+        $res = $this->dendaService->bayarDenda($memberId, $amount, $description, $operatorId);
         
         if ($this->request->isAJAX()) {
             return $this->response->setJSON($res);

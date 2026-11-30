@@ -333,7 +333,7 @@ class RekeningController extends BaseController
      */
     public function autoSync($anggotaId)
     {
-        $operatorId = session()->get('user_id') ?? 1;
+        $operatorId = (int) (session()->get('id') ?? session()->get('user_id') ?? 1);
         $res = $this->rekeningService->autoSyncKewajiban((int)$anggotaId, $operatorId);
         
         if ($res['success']) {

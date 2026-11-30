@@ -61,6 +61,8 @@ class DendaService
         $db = Database::connect();
         $db->transStart();
 
+        $validUserId = $userId > 0 ? $userId : null;
+
         try {
             $saldoKasSebelum = $this->keuanganService->getSaldoKasTerakhir();
             $saldoKasSesudah = $saldoKasSebelum + $amount;
@@ -74,7 +76,7 @@ class DendaService
                 $descText = "Pembayaran Denda Member #$memberId Rp " . number_format($dendaPaid, 0, ',', '.') . "$descDetail";
             }
 
-            $this->keuanganModel->insert([
+            $inserted = $this->keuanganModel->insert([
                 'kode_transaksi' => PembuatKode::generate('TRX', 'transaksi_keuangan', 'kode_transaksi'),
                 'tanggal_transaksi' => date('Y-m-d'),
                 'deskripsi' => $descText,
@@ -83,12 +85,15 @@ class DendaService
                 'jenis_transaksi' => 'pemasukan',
                 'dana_kas' => 'denda',
                 'status_bayar' => 'lunas',
-                'dibuat_oleh' => $userId,
+                'dibuat_oleh' => $validUserId,
                 'anggota_id' => $memberId,
                 'saldo_sebelum' => $saldoKasSebelum,
                 'sisa_saldo' => $saldoKasSesudah,
             ]);
             $trxId = (int) $this->keuanganModel->getInsertID();
+            if ($inserted === false || $trxId <= 0) {
+                throw new \RuntimeException('Gagal mencatat transaksi keuangan ke database');
+            }
 
             $notaId = $this->notaService->generate([
                 'jenis_nota' => 'pembayaran_denda',
@@ -96,7 +101,7 @@ class DendaService
                 'total_bruto' => $amount,
                 'total_netto' => $amount,
                 'keterangan' => $descText,
-                'dibuat_oleh' => $userId,
+                'dibuat_oleh' => $validUserId,
                 'anggota_id' => $memberId,
                 'transaksi_keuangan_id' => $trxId,
                 'saldo_sebelum' => $saldoKasSebelum,
@@ -129,7 +134,7 @@ class DendaService
                 'saldo_sesudah' => $saldoApplied['after']['saldo_total'],
                 'denda_dibayar' => $dendaPaid,
                 'keterangan' => $descText,
-                'dibuat_oleh' => $userId,
+                'dibuat_oleh' => $validUserId,
             ]);
 
             $db->transComplete();
