@@ -249,13 +249,13 @@
             border-color: rgba(255, 255, 255, 0.28);
         }
 
-        /* Hero Section with Warm Amber Horizon Glow */
+        /* Hero Section with Balinese Barong Background & Warm Amber Glow */
         .hero {
             padding: calc(var(--header-height) + 64px) 0 72px;
             background:
-                radial-gradient(ellipse 75% 48% at 50% 62%, rgba(217, 119, 6, 0.24) 0%, rgba(180, 83, 9, 0.1) 45%, transparent 75%),
-                radial-gradient(ellipse 60% 35% at 50% 0%, rgba(255, 255, 255, 0.04) 0%, transparent 70%),
-                var(--bg-base);
+                radial-gradient(ellipse 75% 48% at 50% 62%, rgba(217, 119, 6, 0.22) 0%, rgba(180, 83, 9, 0.08) 45%, transparent 75%),
+                linear-gradient(180deg, rgba(9, 9, 11, 0.55) 0%, rgba(9, 9, 11, 0.72) 55%, var(--bg-base) 100%),
+                url('<?= base_url('assets/images/bali/slide_barong.jpg') ?>') center/cover no-repeat;
             position: relative;
             overflow: hidden;
         }

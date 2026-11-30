@@ -339,7 +339,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </section>
 
 <!-- Call to Action -->
-<section style="padding: 84px 0; background: radial-gradient(ellipse 65% 70% at 50% 100%, rgba(217, 119, 6, 0.22) 0%, transparent 70%), var(--bg-base); border-top: 1px solid var(--border-subtle);">
+<section style="padding: 92px 0; background: radial-gradient(ellipse 65% 70% at 50% 100%, rgba(217, 119, 6, 0.25) 0%, transparent 70%), linear-gradient(180deg, var(--bg-base) 0%, rgba(9, 9, 11, 0.65) 45%, rgba(9, 9, 11, 0.9) 100%), url('<?= base_url('assets/images/bali/slide_rangda.jpg') ?>') center/cover no-repeat; border-top: 1px solid var(--border-subtle);">
     <div class="container text-center">
         <h2 class="fw-bold mb-3" style="color: var(--text-primary); letter-spacing: -0.025em;">Tingkatkan Profesionalisme Organisasi Anda</h2>
         <p class="mb-4 mx-auto" style="max-width: 560px; font-size: 0.98rem; color: var(--text-muted);">

@@ -32,9 +32,9 @@
             min-height: 100vh;
             font-family: 'Inter', sans-serif;
             background:
-                radial-gradient(ellipse 75% 55% at 50% 85%, rgba(217, 119, 6, 0.24) 0%, rgba(180, 83, 9, 0.08) 45%, transparent 75%),
-                radial-gradient(ellipse 55% 40% at 50% 0%, rgba(255, 255, 255, 0.04) 0%, transparent 70%),
-                var(--bg-base);
+                radial-gradient(ellipse 75% 55% at 50% 85%, rgba(217, 119, 6, 0.22) 0%, rgba(180, 83, 9, 0.08) 45%, transparent 75%),
+                linear-gradient(135deg, rgba(9, 9, 11, 0.72) 0%, rgba(9, 9, 11, 0.84) 100%),
+                url('<?= base_url('assets/images/bali/slide_rangda.jpg') ?>') center/cover no-repeat fixed;
             color: var(--text-primary);
             display: flex;
             align-items: center;
