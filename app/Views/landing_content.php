@@ -209,31 +209,83 @@
                 </table>
             </div>
         </div>
+
+        <!-- Daftar Anggota Diarsipkan -->
+        <div class="surface-card shadow-lg overflow-hidden mt-5">
+            <div class="p-4" style="border-bottom: 1px solid var(--border-subtle);">
+                <div class="row align-items-center g-3">
+                    <div class="col-md-6 d-flex align-items-center gap-2 flex-wrap">
+                        <h5 class="fw-bold m-0" style="color: var(--text-primary);">
+                            <i class="bi bi-archive-fill me-2" style="color: var(--text-muted);"></i>Daftar Anggota Diarsipkan
+                        </h5>
+                        <span class="badge rounded-pill px-2 py-1" style="background: rgba(255, 255, 255, 0.06); color: var(--text-muted); border: 1px solid var(--border-subtle); font-size: 0.74rem;">
+                            <?= count($archivedMembersList ?? []) ?> Anggota
+                        </span>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <div class="input-group ms-auto" style="max-width: 340px;">
+                            <span class="input-group-text" style="background: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-muted); border-radius: 10px 0 0 10px;"><i class="bi bi-search"></i></span>
+                            <input type="text" class="form-control" id="filterArchiveTable" placeholder="Cari anggota arsip..." style="background: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary); border-left: 0; border-radius: 0 10px 10px 0; box-shadow: none;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-dark-custom table-hover align-middle m-0" id="arsipTable">
+                    <thead class="text-uppercase" style="font-size: 0.76rem; letter-spacing: 0.05em;">
+                        <tr>
+                            <th class="px-4 py-3 text-center" style="width: 80px;">Absen</th>
+                            <th class="py-3">Nama Lengkap</th>
+                            <th class="py-3">Status</th>
+                            <th class="py-3 text-end" style="color: #fbbf24;">Denda Hadir</th>
+                            <th class="py-3 text-end" style="color: #38bdf8;">Denda Rotasi</th>
+                            <th class="py-3 text-end fw-bold" style="color: #f87171;">Total Denda</th>
+                        </tr>
+                    </thead>
+                    <tbody style="font-size: 0.92rem;">
+                        <?php if (!empty($archivedMembersList)): ?>
+                            <?php foreach ($archivedMembersList as $am): ?>
+                                <tr class="archive-row">
+                                    <td class="text-center fw-bold px-4 tabular-nums" style="color: var(--text-muted);" data-search-absen="<?= esc($am['nomor_absen']) ?>"><?= esc($am['nomor_absen']) ?></td>
+                                    <td class="fw-semibold" style="color: #e4e4e7;" data-search-nama="<?= strtolower(esc($am['nama_lengkap'])) ?>"><?= esc($am['nama_lengkap']) ?></td>
+                                    <td>
+                                        <span class="badge px-2 py-1" style="background: rgba(113, 113, 122, 0.2); color: #a1a1aa; border: 1px solid var(--border-subtle); font-size: 0.76rem; border-radius: 6px; font-weight: 500;">
+                                            Diarsipkan
+                                        </span>
+                                    </td>
+                                    <td class="text-end tabular-nums" style="color: #fbbf24;">Rp <?= number_format($am['denda_kegiatan'], 0, ',', '.') ?></td>
+                                    <td class="text-end tabular-nums" style="color: #38bdf8;">Rp <?= number_format($am['denda_rotasi'], 0, ',', '.') ?></td>
+                                    <td class="text-end fw-bold tabular-nums" style="color: #f87171;">Rp <?= number_format($am['total_denda'], 0, ',', '.') ?></td>
+                                </tr>
+                            <?php endforeach; ?>
+                        <?php else: ?>
+                            <tr>
+                                <td colspan="6" class="text-center py-4" style="color: var(--text-muted);">Tidak ada data anggota yang diarsipkan.</td>
+                            </tr>
+                        <?php endif; ?>
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
 </section>
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    const filterInput = document.getElementById('filterTable');
-    if (filterInput) {
-        filterInput.addEventListener('keyup', function() {
+    function bindTableFilter(inputId, rowSelector) {
+        const input = document.getElementById(inputId);
+        if (!input) return;
+        input.addEventListener('keyup', function() {
             const val = this.value.toLowerCase().trim();
-            const rows = document.querySelectorAll('#anggotaTable tbody tr.member-row');
-
-            rows.forEach(row => {
-                const nameNode = row.querySelector('[data-search-nama]');
-                const absenNode = row.querySelector('[data-search-absen]');
-                const name = nameNode ? nameNode.getAttribute('data-search-nama') : '';
-                const absen = absenNode ? absenNode.getAttribute('data-search-absen') : '';
-
-                if (name.includes(val) || absen.includes(val)) {
-                    row.style.display = '';
-                } else {
-                    row.style.display = 'none';
-                }
+            document.querySelectorAll(rowSelector).forEach(row => {
+                const name = row.querySelector('[data-search-nama]')?.getAttribute('data-search-nama') || '';
+                const absen = row.querySelector('[data-search-absen]')?.getAttribute('data-search-absen') || '';
+                row.style.display = (name.includes(val) || absen.includes(val)) ? '' : 'none';
             });
         });
     }
+    bindTableFilter('filterTable', '#anggotaTable tbody tr.member-row');
+    bindTableFilter('filterArchiveTable', '#arsipTable tbody tr.archive-row');
 });
 </script>
 

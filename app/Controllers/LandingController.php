@@ -59,29 +59,44 @@ class LandingController extends BaseController
             }
         }
 
-        // 5. Gabungkan ke data list anggota
-        $membersList = [];
-        foreach ($anggota as $m) {
+        // 5. Gabungkan ke data list anggota (aktif & arsip)
+        $mapMemberRow = static function (array $m) use ($kegiatanDendaMap, $rotasiDendaMap, $dutiesMap): array {
             $mId = (int) $m['id'];
-            $membersList[] = [
-                'nomor_absen' => $m['nomor_absen'],
+            $kegDenda = $kegiatanDendaMap[$mId] ?? 0;
+            $rotDenda = $rotasiDendaMap[$mId] ?? 0;
+
+            return [
+                'nomor_absen' => $m['nomor_absen'] ?: '-',
                 'nama_lengkap' => $m['nama_lengkap'],
                 'jabatan' => $m['jabatan'],
-                'denda_kegiatan' => $kegiatanDendaMap[$mId] ?? 0,
-                'denda_rotasi' => $rotasiDendaMap[$mId] ?? 0,
-                'total_denda' => ($kegiatanDendaMap[$mId] ?? 0) + ($rotasiDendaMap[$mId] ?? 0),
+                'denda_kegiatan' => $kegDenda,
+                'denda_rotasi' => $rotDenda,
+                'total_denda' => $kegDenda + $rotDenda,
                 'tugas' => [
                     'mekemit' => $dutiesMap[$mId]['mekemit'] ?? '-',
                     'nunas' => $dutiesMap[$mId]['nunas'] ?? '-',
                     'malang' => $dutiesMap[$mId]['malang'] ?? '-',
                     'pesuan' => $dutiesMap[$mId]['pesuan-ambu'] ?? '-',
-                ]
+                ],
             ];
-        }
+        };
+
+        $membersList = array_map($mapMemberRow, $anggota);
+
+        // 6. Ambil Anggota yang Diarsipkan (status_aktif = 0, termasuk soft-deleted)
+        $archivedAnggota = $db->table('anggota')
+            ->where('status_aktif', 0)
+            ->where('status_pending', 0)
+            ->orderBy('CAST(COALESCE(nomor_absen, 999999) AS UNSIGNED)', 'ASC')
+            ->orderBy('nama_lengkap', 'ASC')
+            ->get()
+            ->getResultArray();
+        $archivedMembersList = array_map($mapMemberRow, $archivedAnggota);
 
         return view('landing_content', [
             'stats' => $stats,
-            'membersList' => $membersList
+            'membersList' => $membersList,
+            'archivedMembersList' => $archivedMembersList,
         ]);
     }
 }
