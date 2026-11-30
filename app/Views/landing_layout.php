@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,21 +11,18 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-blue: #0ea5e9;
-            --primary-blue-dark: #0284c7;
-            --primary-blue-light: #e0f2fe;
-            --navy-950: #090f1d;
-            --navy-900: #0f172a;
-            --navy-800: #1e293b;
-            --white: #ffffff;
-            --gray-50: #f8fafc;
-            --gray-100: #f1f5f9;
-            --gray-200: #e2e8f0;
-            --gray-500: #64748b;
-            --gray-600: #475569;
-            --gray-800: #1e293b;
-            --gray-900: #0f172a;
-            --header-height: 76px;
+            --bg-base: #09090b;
+            --bg-surface: #111114;
+            --bg-elevated: #18181b;
+            --border-subtle: rgba(255, 255, 255, 0.09);
+            --border-strong: rgba(255, 255, 255, 0.16);
+            --text-primary: #fafafa;
+            --text-muted: #a1a1aa;
+            --text-dim: #71717a;
+            --amber-400: #fbbf24;
+            --amber-500: #f59e0b;
+            --amber-glow: rgba(245, 158, 11, 0.2);
+            --header-height: 74px;
         }
 
         html {
@@ -34,250 +31,258 @@
 
         body {
             font-family: 'Inter', sans-serif;
-            background-color: var(--gray-50);
-            color: var(--gray-800);
+            background-color: var(--bg-base);
+            color: var(--text-primary);
             overflow-x: hidden;
             margin: 0;
             padding: 0;
             -webkit-font-smoothing: antialiased;
         }
 
-        /* Navbar Styling */
+        /* Navbar */
         .navbar {
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background: rgba(9, 9, 11, 0.8);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             min-height: var(--header-height);
-            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
-            transition: all 0.25s ease;
+            border-bottom: 1px solid var(--border-subtle);
         }
 
         .navbar-brand {
-            font-weight: 800;
-            font-size: 1.25rem;
+            font-weight: 700;
+            font-size: 1.12rem;
             letter-spacing: -0.02em;
-            color: var(--gray-900);
+            color: var(--text-primary) !important;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
         }
 
         .brand-mark {
-            width: 40px;
-            height: 40px;
-            border-radius: 11px;
-            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-dark) 100%);
-            color: var(--white);
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(245, 158, 11, 0.08));
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            color: var(--amber-400);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.2rem;
-            box-shadow: 0 6px 14px rgba(14, 165, 233, 0.28);
+            font-size: 1rem;
         }
 
         .nav-link {
-            color: var(--gray-600);
+            color: var(--text-muted) !important;
             font-weight: 500;
-            font-size: 0.95rem;
-            padding: 0.5rem 0.9rem !important;
+            font-size: 0.9rem;
+            padding: 0.45rem 0.85rem !important;
             border-radius: 8px;
             transition: all 0.2s ease;
         }
 
         .nav-link:hover, .nav-link.active {
-            color: var(--primary-blue-dark);
-            background-color: rgba(14, 165, 233, 0.08);
+            color: var(--text-primary) !important;
+            background-color: rgba(255, 255, 255, 0.06);
         }
 
-        .btn-login {
-            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-dark) 100%);
-            color: var(--white);
-            border-radius: 10px;
-            padding: 0.58rem 1.35rem;
+        /* Crisp White Primary CTA (Launch UI style) */
+        .btn-launch-primary {
+            background: #ffffff;
+            color: #09090b;
+            border-radius: 9px;
+            padding: 0.55rem 1.2rem;
             font-weight: 600;
-            font-size: 0.94rem;
+            font-size: 0.88rem;
             text-decoration: none;
-            transition: all 0.25s ease;
+            transition: all 0.2s ease;
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
-            box-shadow: 0 6px 18px rgba(14, 165, 233, 0.28);
-            border: none;
+            gap: 0.45rem;
+            border: 1px solid #ffffff;
+            box-shadow: 0 0 24px rgba(255, 255, 255, 0.14);
         }
 
-        .btn-login:hover {
+        .btn-launch-primary:hover {
+            background: #e4e4e7;
+            color: #09090b;
             transform: translateY(-1px);
-            box-shadow: 0 10px 24px rgba(2, 132, 199, 0.36);
-            color: var(--white);
         }
 
-        .btn-outline-hero {
-            background: rgba(255, 255, 255, 0.08);
-            color: var(--white);
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            border-radius: 10px;
-            padding: 0.85rem 1.6rem;
+        .btn-launch-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border: 1px solid var(--border-strong);
+            border-radius: 9px;
+            padding: 0.75rem 1.45rem;
             font-weight: 600;
-            font-size: 0.98rem;
+            font-size: 0.92rem;
             text-decoration: none;
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
-            transition: all 0.25s ease;
+            gap: 0.45rem;
+            transition: all 0.2s ease;
         }
 
-        .btn-outline-hero:hover {
-            background: rgba(255, 255, 255, 0.16);
-            color: var(--white);
-            border-color: rgba(255, 255, 255, 0.4);
+        .btn-launch-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            border-color: rgba(255, 255, 255, 0.28);
         }
 
-        /* Executive Hero Section */
+        /* Hero Section with Warm Amber Horizon Glow */
         .hero {
-            padding: calc(var(--header-height) + 56px) 0 84px;
+            padding: calc(var(--header-height) + 64px) 0 72px;
             background:
-                radial-gradient(circle at 85% 20%, rgba(14, 165, 233, 0.22) 0%, transparent 45%),
-                radial-gradient(circle at 12% 85%, rgba(56, 189, 248, 0.14) 0%, transparent 40%),
-                linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 55%, #0c3b5e 100%);
-            color: var(--white);
+                radial-gradient(ellipse 75% 48% at 50% 62%, rgba(217, 119, 6, 0.24) 0%, rgba(180, 83, 9, 0.1) 45%, transparent 75%),
+                radial-gradient(ellipse 60% 35% at 50% 0%, rgba(255, 255, 255, 0.04) 0%, transparent 70%),
+                var(--bg-base);
             position: relative;
             overflow: hidden;
         }
 
-        .hero-badge {
+        .hero-pill {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 6px 14px;
+            padding: 5px 14px;
             border-radius: 999px;
-            background: rgba(14, 165, 233, 0.14);
-            border: 1px solid rgba(56, 189, 248, 0.3);
-            color: #7dd3fc;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-muted);
             font-size: 0.78rem;
-            font-weight: 600;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            margin-bottom: 1.25rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-pill .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--amber-400);
+            box-shadow: 0 0 10px var(--amber-500);
         }
 
         .hero-title {
-            font-size: clamp(2.2rem, 4.2vw, 3.35rem);
-            font-weight: 800;
-            color: var(--white);
-            line-height: 1.15;
-            letter-spacing: -0.03em;
+            font-size: clamp(2.35rem, 4.8vw, 3.85rem);
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.1;
+            letter-spacing: -0.035em;
             margin-bottom: 1.25rem;
         }
 
         .hero-title span {
-            background: linear-gradient(90deg, #38bdf8, #7dd3fc);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: #a1a1aa;
+            font-weight: 600;
         }
 
         .hero-desc {
-            font-size: 1.06rem;
-            line-height: 1.7;
-            color: #cbd5e1;
-            margin-bottom: 2rem;
-            max-width: 540px;
+            font-size: 1.02rem;
+            line-height: 1.65;
+            color: var(--text-muted);
+            max-width: 580px;
+            margin: 0 auto 2rem;
         }
 
-        .hero-stats-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 1rem;
-            margin-top: 2.5rem;
-            max-width: 540px;
+        /* Dashboard Showcase Frame (Launch UI style) */
+        .dashboard-frame {
+            background: rgba(17, 17, 20, 0.92);
+            border: 1px solid var(--border-strong);
+            border-radius: 18px;
+            padding: 1.5rem;
+            box-shadow:
+                0 -10px 60px rgba(245, 158, 11, 0.14),
+                0 30px 80px rgba(0, 0, 0, 0.7);
+            max-width: 1020px;
+            margin: 3.25rem auto 0;
+            text-align: left;
         }
 
-        .hero-stat-card {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 14px;
-            padding: 1rem 1.1rem;
+        .frame-stat-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 1.1rem 1.25rem;
+            height: 100%;
         }
 
-        .hero-stat-card h3 {
-            font-size: 1.65rem;
-            font-weight: 800;
-            color: var(--white);
-            margin-bottom: 0.2rem;
+        .frame-stat-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 0.35rem;
+        }
+
+        .frame-stat-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
             font-variant-numeric: tabular-nums;
         }
 
-        .hero-stat-card p {
-            color: #94a3b8;
-            font-size: 0.8rem;
-            font-weight: 500;
-            margin: 0;
-        }
-
-        /* Executive Preview Card */
-        .hero-preview-card {
-            background: rgba(255, 255, 255, 0.98);
-            color: var(--gray-900);
-            border-radius: 20px;
-            padding: 1.75rem;
-            box-shadow: 0 28px 60px rgba(2, 6, 23, 0.45);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        .preview-pill {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 0.85rem 1rem;
-            border-radius: 12px;
-            background: var(--gray-50);
-            border: 1px solid var(--gray-200);
-        }
-
-        .preview-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.15rem;
-            flex-shrink: 0;
+        .surface-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
         }
 
         .feature-card {
-            background: var(--white);
-            border: 1px solid var(--gray-200);
-            border-radius: 18px;
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            transition: transform 0.22s ease, border-color 0.22s ease;
         }
 
         .feature-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 18px 36px rgba(15, 23, 42, 0.08);
+            transform: translateY(-3px);
+            border-color: rgba(251, 191, 36, 0.35);
+        }
+
+        .icon-box-amber {
+            width: 46px;
+            height: 46px;
+            border-radius: 11px;
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(251, 191, 36, 0.25);
+            color: var(--amber-400);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
         }
 
         .tabular-nums {
             font-variant-numeric: tabular-nums;
         }
 
+        .table-dark-custom {
+            --bs-table-bg: transparent;
+            --bs-table-color: #e4e4e7;
+            --bs-table-border-color: rgba(255, 255, 255, 0.07);
+            --bs-table-hover-bg: rgba(255, 255, 255, 0.035);
+            --bs-table-hover-color: #ffffff;
+        }
+
+        .table-dark-custom thead th {
+            background-color: rgba(255, 255, 255, 0.03);
+            color: #a1a1aa;
+            border-bottom: 1px solid var(--border-subtle);
+            font-weight: 600;
+        }
+
         /* Footer */
         footer {
-            background-color: var(--white);
+            background-color: var(--bg-base);
             padding: 32px 0;
-            border-top: 1px solid var(--gray-200);
+            border-top: 1px solid var(--border-subtle);
             text-align: center;
         }
 
         footer p {
-            color: var(--gray-500);
-            font-size: 0.92rem;
+            color: var(--text-dim);
+            font-size: 0.88rem;
             margin: 0;
-        }
-
-        @media (max-width: 576px) {
-            .hero-stats-grid {
-                grid-template-columns: 1fr;
-            }
         }
     </style>
 </head>
@@ -290,7 +295,7 @@
                 <span class="brand-mark"><i class="bi bi-shield-check"></i></span>
                 <span>Absen Truna</span>
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <button class="navbar-toggler border-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
@@ -305,7 +310,7 @@
                         <a class="nav-link" href="#fitur">Fitur</a>
                     </li>
                     <li class="nav-item ms-lg-2">
-                        <a class="btn-login" href="<?= base_url('login') ?>">
+                        <a class="btn-launch-primary" href="<?= base_url('login') ?>">
                             <i class="bi bi-box-arrow-in-right"></i> Login Sistem
                         </a>
                     </li>
@@ -322,7 +327,7 @@
     <!-- Footer -->
     <footer>
         <div class="container">
-            <p>&copy; <?= date('Y') ?> Absen Truna. Sistem Manajemen Organisasi Terpadu.</p>
+            <p>&copy; <?= date('Y') ?> Absen Truna. St. Yowana Karya Truna Desa Mangguh.</p>
         </div>
     </footer>
 

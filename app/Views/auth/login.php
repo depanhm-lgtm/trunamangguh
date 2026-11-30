@@ -10,15 +10,16 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --royal: #3b5bdb;
-            --royal-dark: #2f49bd;
-            --royal-light: #edf2ff;
-            --cyan-accent: #74c0fc;
-            --slate-900: #0f172a;
-            --slate-700: #334155;
-            --slate-500: #64748b;
-            --slate-200: #e2e8f0;
-            --slate-50: #f8fafc;
+            --bg-base: #09090b;
+            --bg-surface: #111114;
+            --bg-elevated: #18181b;
+            --border-subtle: rgba(255, 255, 255, 0.09);
+            --border-strong: rgba(255, 255, 255, 0.16);
+            --text-primary: #fafafa;
+            --text-muted: #a1a1aa;
+            --text-dim: #71717a;
+            --amber-400: #fbbf24;
+            --amber-500: #f59e0b;
         }
 
         * {
@@ -29,226 +30,176 @@
             margin: 0;
             min-height: 100vh;
             font-family: 'Inter', sans-serif;
-            background: linear-gradient(145deg, #3b5bdb 0%, #4c6ef5 48%, #74c0fc 100%);
+            background:
+                radial-gradient(ellipse 75% 55% at 50% 85%, rgba(217, 119, 6, 0.24) 0%, rgba(180, 83, 9, 0.08) 45%, transparent 75%),
+                radial-gradient(ellipse 55% 40% at 50% 0%, rgba(255, 255, 255, 0.04) 0%, transparent 70%),
+                var(--bg-base);
+            color: var(--text-primary);
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 24px 16px;
-            position: relative;
-            overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
         }
 
-        /* Geometric Background Shapes matching reference */
-        .geo-bg {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            overflow: hidden;
-            z-index: 0;
-        }
-
-        .geo-circle-1 {
-            position: absolute;
-            width: 420px;
-            height: 420px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 30% 30%, rgba(165, 216, 255, 0.55), rgba(76, 110, 245, 0.1));
-            top: -110px;
-            right: -60px;
-        }
-
-        .geo-circle-2 {
-            position: absolute;
-            width: 320px;
-            height: 320px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 30% 30%, rgba(165, 216, 255, 0.45), rgba(59, 91, 219, 0.08));
-            bottom: -90px;
-            right: 6%;
-        }
-
-        .geo-ring-1 {
-            position: absolute;
-            width: 360px;
-            height: 360px;
-            border-radius: 50%;
-            border: 26px solid rgba(255, 255, 255, 0.12);
-            top: -150px;
-            left: 18%;
-        }
-
-        .geo-ring-2 {
-            position: absolute;
-            width: 280px;
-            height: 280px;
-            border-radius: 50%;
-            border: 22px solid rgba(59, 91, 219, 0.22);
-            bottom: -140px;
-            left: 12%;
-        }
-
-        .geo-dots {
-            position: absolute;
-            width: 160px;
-            height: 160px;
-            background-image: radial-gradient(rgba(255, 255, 255, 0.32) 2px, transparent 2px);
-            background-size: 18px 18px;
-            top: 22%;
-            right: 6%;
-        }
-
-        /* Main Split Card */
-        .login-card {
-            position: relative;
-            z-index: 1;
+        .login-shell {
             width: 100%;
             max-width: 960px;
-            min-height: 540px;
-            background: #ffffff;
-            border-radius: 16px;
+            background: rgba(17, 17, 20, 0.94);
+            border: 1px solid var(--border-strong);
+            border-radius: 20px;
             overflow: hidden;
             display: grid;
-            grid-template-columns: 1.05fr 0.95fr;
-            box-shadow: 0 30px 70px rgba(15, 23, 42, 0.3);
+            grid-template-columns: 1fr 1.05fr;
+            box-shadow:
+                0 -8px 50px rgba(245, 158, 11, 0.12),
+                0 32px 80px rgba(0, 0, 0, 0.72);
         }
 
-        /* Left Royal Blue Welcome Panel */
+        /* Left Brand / Welcome Panel */
         .welcome-panel {
-            background: linear-gradient(150deg, #364fc7 0%, #3b5bdb 45%, #4c6ef5 100%);
-            color: #ffffff;
-            padding: 44px 44px 38px;
+            padding: 44px 40px;
+            background:
+                radial-gradient(circle at 20% 90%, rgba(245, 158, 11, 0.18) 0%, transparent 55%),
+                linear-gradient(160deg, #121216 0%, #09090b 100%);
+            border-right: 1px solid var(--border-subtle);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .welcome-panel::before {
-            content: '';
-            position: absolute;
-            width: 260px;
-            height: 260px;
-            border-radius: 50%;
-            border: 24px solid rgba(255, 255, 255, 0.08);
-            top: 22%;
-            right: -95px;
-            pointer-events: none;
-        }
-
-        .welcome-panel::after {
-            content: '';
-            position: absolute;
-            width: 220px;
-            height: 220px;
-            border-radius: 50%;
-            background: rgba(116, 192, 252, 0.14);
-            bottom: -70px;
-            left: -50px;
-            pointer-events: none;
-        }
-
-        .panel-dots {
-            position: absolute;
-            width: 110px;
-            height: 130px;
-            background-image: radial-gradient(rgba(255, 255, 255, 0.25) 2px, transparent 2px);
-            background-size: 16px 16px;
-            bottom: 24px;
-            right: 26px;
-            pointer-events: none;
         }
 
         .brand-row {
-            position: relative;
-            z-index: 1;
             display: inline-flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             text-decoration: none;
-            color: #ffffff;
-            font-weight: 800;
-            font-size: 1.05rem;
-            letter-spacing: 0.02em;
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 1.08rem;
+            letter-spacing: -0.02em;
             width: fit-content;
         }
 
-        .brand-logo {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: #ffffff;
-            color: var(--royal);
+        .brand-mark {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(245, 158, 11, 0.08));
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            color: var(--amber-400);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.2rem;
-            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
+            font-size: 1.05rem;
         }
 
         .welcome-copy {
-            position: relative;
-            z-index: 1;
-            margin: 36px 0;
+            margin: 32px 0;
+        }
+
+        .welcome-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            font-size: 0.74rem;
+            font-weight: 500;
+            margin-bottom: 18px;
+        }
+
+        .welcome-pill .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--amber-400);
         }
 
         .welcome-copy h1 {
-            margin: 0 0 16px;
-            font-size: 2.55rem;
-            font-weight: 800;
+            margin: 0 0 14px;
+            font-size: 2.25rem;
+            font-weight: 700;
             line-height: 1.12;
-            letter-spacing: -0.025em;
+            letter-spacing: -0.035em;
+            color: var(--text-primary);
+        }
+
+        .welcome-copy h1 span {
+            color: var(--text-muted);
+            font-weight: 600;
         }
 
         .welcome-copy p {
             margin: 0;
-            font-size: 0.94rem;
+            font-size: 0.92rem;
             line-height: 1.65;
-            color: rgba(255, 255, 255, 0.85);
-            max-width: 340px;
+            color: var(--text-muted);
+        }
+
+        .feature-mini-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        .feature-mini {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+
+        .feature-mini i {
+            color: var(--amber-400);
+            font-size: 0.95rem;
         }
 
         .welcome-footer {
-            position: relative;
-            z-index: 1;
-            font-size: 0.78rem;
-            color: rgba(255, 255, 255, 0.72);
+            font-size: 0.76rem;
+            color: var(--text-dim);
         }
 
-        /* Right White Form Panel */
+        /* Right Form Panel */
         .form-panel {
-            background: #ffffff;
             padding: 44px 42px;
             display: flex;
             flex-direction: column;
             justify-content: center;
+            background: var(--bg-surface);
         }
 
-        .form-title {
+        .form-header {
+            margin-bottom: 24px;
+        }
+
+        .form-header h2 {
             margin: 0 0 6px;
-            font-size: 1.35rem;
-            font-weight: 800;
-            color: var(--slate-900);
+            font-size: 1.45rem;
+            font-weight: 700;
             letter-spacing: -0.02em;
+            color: var(--text-primary);
         }
 
-        .form-subtitle {
-            margin: 0 0 22px;
-            font-size: 0.86rem;
-            color: var(--slate-500);
+        .form-header p {
+            margin: 0;
+            font-size: 0.88rem;
+            color: var(--text-muted);
         }
 
         .alert-error {
-            background: #fef2f2;
-            color: #b91c1c;
-            border: 1px solid #fecaca;
-            border-left: 4px solid #ef4444;
-            padding: 10px 12px;
-            border-radius: 8px;
-            margin-bottom: 16px;
+            background: rgba(239, 68, 68, 0.1);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.25);
+            border-left: 3px solid #ef4444;
+            padding: 10px 13px;
+            border-radius: 10px;
+            margin-bottom: 18px;
             font-size: 0.84rem;
-            font-weight: 500;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -258,10 +209,10 @@
         .view-mode-label {
             display: block;
             font-size: 0.72rem;
-            font-weight: 700;
+            font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--slate-500);
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
             margin-bottom: 8px;
         }
 
@@ -269,30 +220,30 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 10px;
-            margin-bottom: 18px;
+            margin-bottom: 20px;
         }
 
         .view-mode-card {
-            border: 1.5px solid var(--slate-200);
-            border-radius: 8px;
-            padding: 9px 10px;
+            border: 1px solid var(--border-subtle);
+            border-radius: 11px;
+            padding: 10px 12px;
             cursor: pointer;
             transition: all 0.2s ease;
-            background: #ffffff;
+            background: var(--bg-elevated);
             display: flex;
             align-items: center;
-            gap: 9px;
+            gap: 10px;
             position: relative;
             user-select: none;
         }
 
         .view-mode-card:hover {
-            border-color: #94a3b8;
+            border-color: var(--border-strong);
         }
 
         .view-mode-card.active {
-            border-color: var(--royal);
-            background: var(--royal-light);
+            border-color: rgba(251, 191, 36, 0.55);
+            background: rgba(245, 158, 11, 0.1);
         }
 
         .view-mode-card input[type="radio"] {
@@ -302,132 +253,142 @@
         }
 
         .view-mode-icon {
-            width: 32px;
-            height: 32px;
-            border-radius: 7px;
-            background: #f1f5f9;
-            color: var(--slate-700);
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1rem;
+            font-size: 1.05rem;
             flex-shrink: 0;
         }
 
         .view-mode-card.active .view-mode-icon {
-            background: var(--royal);
-            color: #ffffff;
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--amber-400);
         }
 
         .view-mode-title {
             display: block;
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: var(--slate-900);
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text-primary);
             line-height: 1.2;
         }
 
         .view-mode-sub {
             display: block;
-            font-size: 0.68rem;
-            color: var(--slate-500);
-        }
-
-        /* Accent-bar Inputs matching reference */
-        .accent-field {
-            position: relative;
-            border: 1px solid #cbd5e1;
-            border-left: 4px solid var(--royal);
-            border-radius: 4px;
-            background: #ffffff;
-            padding: 8px 38px 8px 14px;
-            margin-bottom: 14px;
-            transition: all 0.2s ease;
-        }
-
-        .accent-field:focus-within {
-            border-color: var(--royal);
-            box-shadow: 0 4px 12px rgba(59, 91, 219, 0.12);
-        }
-
-        .accent-field label {
-            display: block;
             font-size: 0.7rem;
-            font-weight: 600;
-            color: var(--slate-500);
-            margin-bottom: 2px;
+            color: var(--text-dim);
         }
 
-        .accent-field input {
+        /* Inputs */
+        .field-group {
+            margin-bottom: 16px;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            color: var(--text-dim);
+            font-size: 0.96rem;
+            pointer-events: none;
+        }
+
+        .form-control {
             width: 100%;
-            border: none;
-            outline: none;
+            height: 44px;
+            padding: 0 40px 0 40px;
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
             font-family: inherit;
             font-size: 0.92rem;
-            font-weight: 500;
-            color: var(--slate-900);
-            background: transparent;
-            padding: 0;
+            color: var(--text-primary);
+            background: var(--bg-elevated);
+            transition: all 0.2s ease;
+            outline: none;
+        }
+
+        .form-control::placeholder {
+            color: var(--text-dim);
+        }
+
+        .form-control:focus {
+            border-color: rgba(251, 191, 36, 0.55);
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.14);
         }
 
         .toggle-pw {
             position: absolute;
             right: 8px;
-            top: 50%;
-            transform: translateY(-50%);
             background: transparent;
             border: none;
-            color: var(--slate-500);
+            color: var(--text-dim);
             cursor: pointer;
             padding: 6px;
-            font-size: 0.98rem;
+            border-radius: 7px;
+            font-size: 0.96rem;
         }
 
         .toggle-pw:hover {
-            color: var(--royal);
+            color: var(--text-primary);
         }
 
-        /* Dual Action Buttons matching reference */
         .action-row {
             display: grid;
-            grid-template-columns: 1.25fr 0.75fr;
+            grid-template-columns: 1.3fr 0.7fr;
             gap: 10px;
-            margin-top: 20px;
+            margin-top: 22px;
         }
 
-        .btn-primary-royal {
+        .btn-launch-primary {
             height: 44px;
             border: none;
-            border-radius: 5px;
-            background: var(--royal);
-            color: #ffffff;
+            border-radius: 10px;
+            background: #ffffff;
+            color: #09090b;
             font-family: inherit;
-            font-size: 0.86rem;
-            font-weight: 700;
-            letter-spacing: 0.02em;
+            font-size: 0.88rem;
+            font-weight: 600;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 7px;
             transition: all 0.2s ease;
-            box-shadow: 0 8px 18px rgba(59, 91, 219, 0.28);
+            box-shadow: 0 0 24px rgba(255, 255, 255, 0.14);
         }
 
-        .btn-primary-royal:hover {
-            background: var(--royal-dark);
+        .btn-launch-primary:hover {
+            background: #e4e4e7;
             transform: translateY(-1px);
         }
 
-        .btn-outline-royal {
+        .btn-launch-secondary {
             height: 44px;
-            border: 1.5px solid var(--royal);
-            border-radius: 5px;
-            background: #ffffff;
-            color: var(--royal);
+            border: 1px solid var(--border-strong);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-primary);
             font-family: inherit;
             font-size: 0.86rem;
-            font-weight: 700;
+            font-weight: 600;
             text-decoration: none;
             display: inline-flex;
             align-items: center;
@@ -436,58 +397,57 @@
             transition: all 0.2s ease;
         }
 
-        .btn-outline-royal:hover {
-            background: var(--royal-light);
-            color: var(--royal-dark);
+        .btn-launch-secondary:hover {
+            background: rgba(255, 255, 255, 0.09);
+            color: var(--text-primary);
         }
 
         @media (max-width: 820px) {
-            .login-card {
+            .login-shell {
                 grid-template-columns: 1fr;
                 max-width: 440px;
-                min-height: auto;
             }
             .welcome-panel {
-                padding: 28px 26px;
-            }
-            .welcome-copy {
-                margin: 18px 0 10px;
-            }
-            .welcome-copy h1 {
-                font-size: 1.85rem;
-            }
-            .welcome-footer {
                 display: none;
             }
             .form-panel {
-                padding: 28px 26px;
+                padding: 32px 24px;
             }
         }
     </style>
 </head>
 <body>
 
-<div class="geo-bg">
-    <div class="geo-circle-1"></div>
-    <div class="geo-circle-2"></div>
-    <div class="geo-ring-1"></div>
-    <div class="geo-ring-2"></div>
-    <div class="geo-dots"></div>
-</div>
-
-<div class="login-card">
-    <!-- Left Panel: Royal Blue Welcome -->
+<div class="login-shell">
+    <!-- Left Panel: Brand & Overview -->
     <div class="welcome-panel">
-        <div class="panel-dots"></div>
-
         <a class="brand-row" href="<?= base_url() ?>">
-            <span class="brand-logo"><i class="bi bi-shield-check"></i></span>
-            <span>ABSEN TRUNA</span>
+            <span class="brand-mark"><i class="bi bi-shield-check"></i></span>
+            <span>Absen Truna</span>
         </a>
 
         <div class="welcome-copy">
-            <h1>Halo,<br>Selamat Datang!</h1>
-            <p>Sistem manajemen presensi kegiatan, rotasi tugas adat, dan keuangan St. Yowana Karya Truna Desa Mangguh.</p>
+            <div class="welcome-pill">
+                <span class="dot"></span>
+                <span>Portal Administrasi</span>
+            </div>
+            <h1>Halo,<br><span>Selamat Datang!</span></h1>
+            <p>Masuk untuk mengelola presensi kegiatan, jadwal rotasi adat, serta kas dan denda anggota secara terpadu.</p>
+
+            <div class="feature-mini-list">
+                <div class="feature-mini">
+                    <i class="bi bi-check2-circle"></i>
+                    <span>Rekap absensi &amp; denda otomatis</span>
+                </div>
+                <div class="feature-mini">
+                    <i class="bi bi-check2-circle"></i>
+                    <span>Penjadwalan rotasi tugas adat</span>
+                </div>
+                <div class="feature-mini">
+                    <i class="bi bi-check2-circle"></i>
+                    <span>Laporan kas, nota &amp; ekspor PDF/Excel</span>
+                </div>
+            </div>
         </div>
 
         <div class="welcome-footer">
@@ -495,10 +455,12 @@
         </div>
     </div>
 
-    <!-- Right Panel: Crisp White Form -->
+    <!-- Right Panel: Login Form -->
     <div class="form-panel">
-        <h2 class="form-title">Login Sistem</h2>
-        <p class="form-subtitle">Pilih mode tampilan dan masukkan akun pengurus Anda.</p>
+        <div class="form-header">
+            <h2>Login Sistem</h2>
+            <p>Pilih mode tampilan dan masukkan akun pengurus Anda.</p>
+        </div>
 
         <?php if (session()->getFlashdata('error')) : ?>
             <div class="alert-error">
@@ -531,25 +493,31 @@
                 </label>
             </div>
 
-            <div class="accent-field">
-                <label for="username">Username</label>
-                <input type="text" id="username" name="username" placeholder="Masukkan username" required autofocus value="<?= old('username') ?>">
+            <div class="field-group">
+                <label class="field-label" for="username">Username</label>
+                <div class="input-wrap">
+                    <i class="bi bi-person input-icon"></i>
+                    <input type="text" id="username" class="form-control" name="username" placeholder="Masukkan username" required autofocus value="<?= old('username') ?>">
+                </div>
             </div>
 
-            <div class="accent-field">
-                <label for="password">Password</label>
-                <input type="password" id="password" name="password" placeholder="Masukkan password" required>
-                <button type="button" class="toggle-pw" id="togglePw" aria-label="Tampilkan password">
-                    <i class="bi bi-eye"></i>
-                </button>
+            <div class="field-group">
+                <label class="field-label" for="password">Password</label>
+                <div class="input-wrap">
+                    <i class="bi bi-lock input-icon"></i>
+                    <input type="password" id="password" class="form-control" name="password" placeholder="Masukkan password" required>
+                    <button type="button" class="toggle-pw" id="togglePw" aria-label="Tampilkan password">
+                        <i class="bi bi-eye"></i>
+                    </button>
+                </div>
             </div>
 
             <div class="action-row">
-                <button type="submit" class="btn-primary-royal" id="btnLogin">
-                    <i class="bi bi-display"></i> MASUK (PC)
+                <button type="submit" class="btn-launch-primary" id="btnLogin">
+                    <i class="bi bi-display"></i> Masuk (PC)
                 </button>
-                <a href="<?= base_url() ?>" class="btn-outline-royal">
-                    BERANDA
+                <a href="<?= base_url() ?>" class="btn-launch-secondary">
+                    Beranda
                 </a>
             </div>
         </form>
@@ -568,12 +536,12 @@
             cardPonsel.classList.add('active');
             cardPc.classList.remove('active');
             radioPonsel.checked = true;
-            btnLogin.innerHTML = '<i class="bi bi-phone"></i> MASUK (PONSEL)';
+            btnLogin.innerHTML = '<i class="bi bi-phone"></i> Masuk (Ponsel)';
         } else {
             cardPc.classList.add('active');
             cardPonsel.classList.remove('active');
             radioPc.checked = true;
-            btnLogin.innerHTML = '<i class="bi bi-display"></i> MASUK (PC)';
+            btnLogin.innerHTML = '<i class="bi bi-display"></i> Masuk (PC)';
         }
     }
 
